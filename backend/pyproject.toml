@@ -1,6 +1,6 @@
 [project]
 name = "the-oracle-backend"
-version = "0.1.0"
+version = "0.1.0-alpha"
 description = "Backend services for The Oracle"
 requires-python = ">=3.12"
 dependencies = [
