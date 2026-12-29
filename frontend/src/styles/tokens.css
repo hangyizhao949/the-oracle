@@ -1,0 +1,17 @@
+:root {
+  --color-ivory: #f4eee3;
+  --color-parchment: #dccbb4;
+  --color-mist: #a9b0a2;
+  --color-sage: #52665b;
+  --color-ink: #343d3a;
+  --color-bronze: #b89a70;
+  --color-white: #fffdf8;
+  --color-line: rgba(82, 102, 91, 0.24);
+  --shadow-paper: 0 24px 70px rgba(52, 61, 58, 0.1);
+  --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --font-body: "Avenir Next", "Segoe UI", sans-serif;
+  --measure: 70rem;
+  --radius-small: 0.35rem;
+  --radius-large: 1.2rem;
+  --ease-gentle: cubic-bezier(0.2, 0.75, 0.25, 1);
+}

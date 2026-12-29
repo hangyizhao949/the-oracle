@@ -1,0 +1,14 @@
+.worktrees/
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.local
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store

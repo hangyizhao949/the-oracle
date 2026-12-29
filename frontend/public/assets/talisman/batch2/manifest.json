@@ -1,0 +1,437 @@
+[
+  {
+    "name": "crane",
+    "path": "assets/crane_001.png",
+    "width": 570,
+    "height": 710,
+    "source": "a_transparent_background_watercolor_ink_wash_ill.png",
+    "crop": [
+      0,
+      0,
+      570,
+      710
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "deer",
+    "path": "assets/deer_001.png",
+    "width": 460,
+    "height": 620,
+    "source": "a_transparent_background_watercolor_ink_wash_ill.png",
+    "crop": [
+      590,
+      0,
+      1050,
+      620
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "koi",
+    "path": "assets/koi_001.png",
+    "width": 456,
+    "height": 545,
+    "source": "a_transparent_background_watercolor_ink_wash_ill.png",
+    "crop": [
+      1080,
+      80,
+      1536,
+      625
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "birds",
+    "path": "assets/birds_001.png",
+    "width": 530,
+    "height": 404,
+    "source": "a_transparent_background_watercolor_ink_wash_ill.png",
+    "crop": [
+      210,
+      620,
+      740,
+      1024
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "butterfly",
+    "path": "assets/butterfly_001.png",
+    "width": 430,
+    "height": 370,
+    "source": "a_transparent_background_watercolor_ink_wash_ill.png",
+    "crop": [
+      880,
+      630,
+      1310,
+      1000
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "moon",
+    "path": "assets/moon_001.png",
+    "width": 550,
+    "height": 530,
+    "source": "a_clean_transparent_background_checkerboard_alpha.png",
+    "crop": [
+      100,
+      20,
+      650,
+      550
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "sunrise",
+    "path": "assets/sunrise_001.png",
+    "width": 846,
+    "height": 490,
+    "source": "a_clean_transparent_background_checkerboard_alpha.png",
+    "crop": [
+      690,
+      50,
+      1536,
+      540
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "cloud",
+    "path": "assets/cloud_001.png",
+    "width": 760,
+    "height": 420,
+    "source": "a_clean_transparent_background_checkerboard_alpha.png",
+    "crop": [
+      0,
+      560,
+      760,
+      980
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "mist",
+    "path": "assets/mist_001.png",
+    "width": 766,
+    "height": 464,
+    "source": "a_clean_transparent_background_checkerboard_alpha.png",
+    "crop": [
+      770,
+      560,
+      1536,
+      1024
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "distant_mountain",
+    "path": "assets/distant_mountain_001.png",
+    "width": 775,
+    "height": 280,
+    "source": "a_clean_transparent_background_png_sheet_checkerb.png",
+    "crop": [
+      0,
+      30,
+      775,
+      310
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "near_mountain",
+    "path": "assets/near_mountain_001.png",
+    "width": 756,
+    "height": 325,
+    "source": "a_clean_transparent_background_png_sheet_checkerb.png",
+    "crop": [
+      780,
+      0,
+      1536,
+      325
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "rocks",
+    "path": "assets/rocks_001.png",
+    "width": 750,
+    "height": 330,
+    "source": "a_clean_transparent_background_png_sheet_checkerb.png",
+    "crop": [
+      0,
+      320,
+      750,
+      650
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "flowing_water",
+    "path": "assets/flowing_water_001.png",
+    "width": 756,
+    "height": 280,
+    "source": "a_clean_transparent_background_png_sheet_checkerb.png",
+    "crop": [
+      780,
+      350,
+      1536,
+      630
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "water_surface",
+    "path": "assets/water_surface_001.png",
+    "width": 760,
+    "height": 290,
+    "source": "a_clean_transparent_background_png_sheet_checkerb.png",
+    "crop": [
+      0,
+      710,
+      760,
+      1000
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "waterfall",
+    "path": "assets/waterfall_001.png",
+    "width": 746,
+    "height": 384,
+    "source": "a_clean_transparent_background_png_sheet_checkerb.png",
+    "crop": [
+      790,
+      640,
+      1536,
+      1024
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "pine",
+    "path": "assets/pine_001.png",
+    "width": 610,
+    "height": 500,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      0,
+      0,
+      610,
+      500
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "plum",
+    "path": "assets/plum_001.png",
+    "width": 500,
+    "height": 485,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      560,
+      0,
+      1060,
+      485
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "orchid",
+    "path": "assets/orchid_001.png",
+    "width": 486,
+    "height": 480,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      1050,
+      0,
+      1536,
+      480
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "lotus",
+    "path": "assets/lotus_001.png",
+    "width": 470,
+    "height": 489,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      0,
+      535,
+      470,
+      1024
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "ginkgo",
+    "path": "assets/ginkgo_001.png",
+    "width": 380,
+    "height": 470,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      410,
+      480,
+      790,
+      950
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "willow",
+    "path": "assets/willow_001.png",
+    "width": 450,
+    "height": 604,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      790,
+      420,
+      1240,
+      1024
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "young_shoots",
+    "path": "assets/young_shoots_001.png",
+    "width": 366,
+    "height": 474,
+    "source": "a_clean_png_like_transparent_background_checkerbo.png",
+    "crop": [
+      1170,
+      550,
+      1536,
+      1024
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "celadon_wash",
+    "path": "assets/celadon_wash_001.png",
+    "width": 510,
+    "height": 450,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      0,
+      30,
+      510,
+      480
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "ink_wash",
+    "path": "assets/ink_wash_001.png",
+    "width": 500,
+    "height": 450,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      515,
+      30,
+      1015,
+      480
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "dawn_wash",
+    "path": "assets/dawn_wash_001.png",
+    "width": 516,
+    "height": 450,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      1020,
+      30,
+      1536,
+      480
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "gold_accents",
+    "path": "assets/gold_accents_001.png",
+    "width": 355,
+    "height": 470,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      0,
+      510,
+      355,
+      980
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGBA"
+  },
+  {
+    "name": "xuan_paper",
+    "path": "assets/xuan_paper_001.png",
+    "width": 900,
+    "height": 1200,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      405,
+      535,
+      715,
+      925
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGB"
+  },
+  {
+    "name": "aged_paper",
+    "path": "assets/aged_paper_001.png",
+    "width": 900,
+    "height": 1200,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      800,
+      535,
+      1100,
+      925
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGB"
+  },
+  {
+    "name": "silk",
+    "path": "assets/silk_001.png",
+    "width": 900,
+    "height": 1200,
+    "source": "a_clean_art_asset_style_sheet_on_a_light_cream_ba.png",
+    "crop": [
+      1180,
+      535,
+      1495,
+      925
+    ],
+    "status": "prototype_unreviewed",
+    "mode": "RGB"
+  }
+]

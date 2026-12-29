@@ -1,0 +1,1 @@
+MVP test assets only. Bamboo, mountain and wash are polygon crops from the ChatGPT-generated ink-wash sheet in this conversation; edges may be clipped or contain adjacent fragments. Paper is a procedural noise texture, not a scan. No historical artifact or third-party artwork claimed. Commercial clearance and visual QA not completed. Use original-color mode first.
