@@ -216,7 +216,7 @@ export function GrowthArtwork({ palette = "celadon", composition = "scroll", vis
           {show("seal") && <PersonalSeal config={sealConfig} />}
         </g>
       </svg>
-      <div className="growth-artwork__caption"><BilingualText english="PROTOTYPE / DRAFT CULTURAL CONTENT" chinese="原型 / 文化内容为草稿" /><small>{recipe.symbol} · Hexagram {recipe.hexagramNumber} / 第 {recipe.hexagramNumber} 卦</small></div>
+      <div className="growth-artwork__caption"><small>{recipe.symbol} · Hexagram {recipe.hexagramNumber} / 第 {recipe.hexagramNumber} 卦</small></div>
     </div>
   );
 }

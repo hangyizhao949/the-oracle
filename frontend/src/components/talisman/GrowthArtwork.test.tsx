@@ -66,6 +66,15 @@ describe("GrowthArtwork", () => {
     expect(container.querySelectorAll(".growth-artwork__inscription")).toHaveLength(0);
   });
 
+  it("keeps prototype disclosures out of the artwork while retaining the hexagram footer", () => {
+    const recipe = culturalRecipes.find((item) => item.id === "patience-jian-53")!;
+    render(<GrowthArtwork culturalRecipe={recipe} />);
+
+    expect(screen.queryByText("PROTOTYPE / DRAFT CULTURAL CONTENT")).not.toBeInTheDocument();
+    expect(screen.queryByText("原型 / 文化内容为草稿")).not.toBeInTheDocument();
+    expect(screen.getByText(/Hexagram 53/)).toBeInTheDocument();
+  });
+
   it("keeps the visual layer order behind the cultural symbol, inscription, and seal", () => {
     const { container } = render(<GrowthArtwork inscription="我的方向" />);
     const svg = container.querySelector("svg")!;
