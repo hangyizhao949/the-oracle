@@ -10,7 +10,7 @@ import "./styles/talisman.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter basename={import.meta.env.PROD ? import.meta.env.BASE_URL.replace(/\/$/u, "") : undefined}>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/u, "")}>
       <App />
     </BrowserRouter>
   </StrictMode>,
