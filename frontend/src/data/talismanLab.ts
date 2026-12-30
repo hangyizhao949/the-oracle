@@ -43,10 +43,10 @@ export const growthLayers: { key: LayerKey; label: string; description: string }
   { key: "background", label: "Background artwork", description: "Independent mineral-pigment environment when supplied." },
   { key: "wash", label: "Ink-wash layer", description: "Translucent brushwork with natural pigment density." },
   { key: "primary", label: "Primary illustration", description: "Independent bamboo or mountain artwork when supplied." },
-  { key: "supporting", label: "Supporting motifs", description: "Independent supporting forms and restrained fallback marks." },
+  { key: "supporting", label: "Supporting motifs", description: "Independent supporting forms and restrained accents." },
   { key: "foreground", label: "Foreground artwork", description: "Independent brush or pigment detail above the primary form." },
   { key: "cultural", label: "Cultural symbol", description: "The active recipe's symbol and six-line structure, rendered programmatically." },
-  { key: "inscription", label: "Classical inscription", description: "The active recipe's draft historical quotation, kept separate from personal text." },
+  { key: "inscription", label: "Classical inscription", description: "The active source quotation, kept separate from personal text." },
   { key: "seal", label: "Personal seal", description: "A contemporary user-provided mark." },
 ];
 

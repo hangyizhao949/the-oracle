@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-import { DemoBadge } from "../components/brand/DemoBadge";
 import { useDemoFlow } from "../components/flow/DemoFlowProvider";
 import { demoCards } from "../data/demoReading";
 import { BilingualText } from "../components/ui/BilingualText";
@@ -10,7 +9,7 @@ export function ReadingPage() {
   return (
     <div className="page page--reading">
       <section className="reading-page container">
-        <div className="reading-page__header"><div><BilingualText as="p" className="eyebrow" english="Your three-card reading" chinese="你的三张牌阅读" /><BilingualText as="h1" english={<>A little room<br /><em>to see clearly.</em></>} chinese="留一点空间，看清楚。" /></div><DemoBadge /></div>
+        <div className="reading-page__header"><div><BilingualText as="p" className="eyebrow" english="Your three-card reading" chinese="你的三张牌阅读" /><BilingualText as="h1" english={<>A little room<br /><em>to see clearly.</em></>} chinese="留一点空间，看清楚。" /></div></div>
         <p className="reading-page__question">“{question || "A question still taking shape"}”</p>
         <div className="reading-layout">
           <div className="reading-cards">
@@ -21,7 +20,7 @@ export function ReadingPage() {
             <section className="reading-panel reading-panel--verse"><BilingualText as="p" className="eyebrow" english="The Oracle Verse" chinese="神谕诗句" /><BilingualText as="p" className="reading-verse" english="“Where the world grows loud, let one true thing become still enough to hear.”" chinese="“当世界变得喧闹，让一件真实的事安静到足以被听见。”" /><BilingualText as="p" className="field-hint" english="Original demo verse · created for this Reading" chinese="原创演示诗句 · 为本次阅读创作" /></section>
           </div>
         </div>
-        <div className="reading-page__footer"><Link className="text-link" to="/archive"><BilingualText english="Save to your archive (demo)" chinese="保存到档案（演示）" /></Link><Link className="button button--primary" to="/ask"><BilingualText english="Ask another question" chinese="再问一个问题" /> <span aria-hidden="true">↗</span></Link></div>
+        <div className="reading-page__footer"><Link className="text-link" to="/archive"><BilingualText english="Save to your archive" chinese="保存到档案" /></Link><Link className="button button--primary" to="/ask"><BilingualText english="Ask another question" chinese="再问一个问题" /> <span aria-hidden="true">↗</span></Link></div>
       </section>
     </div>
   );

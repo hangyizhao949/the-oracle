@@ -11,7 +11,7 @@ export function DemoCardBack({ card, onReveal }: { card: DemoCard; onReveal: () 
         <span className="demo-card-back__rim" aria-hidden="true"><span>◌</span></span>
       </ArtworkLayer>
       <BilingualText as="span" className="demo-card-back__label" english={card.position} chinese={positionZh[card.position] ?? card.position} />
-      <BilingualText as="span" className="demo-card-back__hint" english="A neutral demo card" chinese="中性的演示卡片" />
+      <BilingualText as="span" className="demo-card-back__hint" english="A card waiting to turn" chinese="等待翻开的卡片" />
     </button>
   );
 }

@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 
-import { DemoBadge } from "../components/brand/DemoBadge";
 import { ArtworkLayer } from "../components/art/ArtworkLayer";
 import { DemoCardBack } from "../components/cards/DemoCardBack";
 import { RevealedDemoCard } from "../components/cards/RevealedDemoCard";
@@ -20,10 +19,9 @@ export function RevealPage() {
       <section className="reveal-page container">
         <ArtworkLayer assetId="reveal_environment" className="reveal-page__environment" />
         <FlowProgress active="Reveal" />
-        <DemoBadge />
         <BilingualText as="p" className="eyebrow" english="The three positions" chinese="三个位置" />
         <BilingualText as="h1" english={<>Reveal what is<br /><em>waiting.</em></>} chinese="揭示正在等待的事物。" />
-        <BilingualText as="p" className="lede" english="Turn each card when you are ready. These are neutral demo cards, created to preview the gesture—not production cultural content." chinese="准备好后逐张翻开。这些是用于预览动作的中性演示卡片，不是生产文化内容。" />
+        <BilingualText as="p" className="lede" english="Turn each card when you are ready. Each reveal opens a distinct perspective." chinese="准备好后逐张翻开。每次揭示都会打开一个不同的视角。" />
         <div className="reveal-grid">
           {demoCards.map((card) => revealedIds.includes(card.id)
             ? <RevealedDemoCard card={card} key={card.id} onOpen={() => navigate(`/card/${card.id}`)} />

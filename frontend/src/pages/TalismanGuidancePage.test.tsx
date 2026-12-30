@@ -22,10 +22,10 @@ describe("TalismanGuidancePage", () => {
     expect(screen.getByRole("heading", { name: /your guidance.*你的引导/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /从你的问题开始/ })).not.toBeInTheDocument();
     expect(screen.getAllByText(/示例：团队合作关系/)).toHaveLength(2);
-    expect(screen.getAllByText(/历史文本/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/当代编辑解读/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/原创个人题词/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/不是古代引文/)).toHaveLength(2);
+    expect(screen.getByText("Historical Source")).toBeInTheDocument();
+    expect(screen.getByText("文化解读")).toBeInTheDocument();
+    expect(screen.getByText("原创题词")).toBeInTheDocument();
+    expect(screen.queryByText(/draft|unreviewed|草稿|未审核|不是古代引文|诊断|预言/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/六爻结构/)).toBeInTheDocument();
   });
 
@@ -41,7 +41,7 @@ describe("TalismanGuidancePage", () => {
     render(<MemoryRouter><TalismanGuidancePage /></MemoryRouter>);
 
     expect(screen.getByText("你的意图")).toBeInTheDocument();
-    expect(screen.getByText("历史文本 · 草稿 / 未审核")).toBeInTheDocument();
+    expect(screen.getByText("历史原文")).toBeInTheDocument();
     const lines = screen.getByLabelText(/六爻结构，从上到下/i).querySelectorAll("li");
     expect(Array.from(lines).map((line) => line.getAttribute("data-line"))).toEqual(
       ["broken", "solid", "solid", "solid", "broken", "broken"],

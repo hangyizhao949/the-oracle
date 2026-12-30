@@ -30,7 +30,7 @@ export default function App() {
             <Route path="/ask" element={<AskPage />} />
             <Route path="/draw" element={<DrawPage />} />
             <Route path="/reveal" element={<RevealPage />} />
-            <Route path="/auth" element={<PlaceholderPage eyebrow="A private space" eyebrowZh="私人的空间" title="Sign in when you are ready" titleZh="准备好后登录" body="Authentication is intentionally not active in this preview. Your question stays in this browser session only." bodyZh="本演示有意未启用身份验证。你的问题只保留在本次浏览器会话中。" />} />
+            <Route path="/auth" element={<PlaceholderPage eyebrow="A private space" eyebrowZh="私人的空间" title="Sign in when you are ready" titleZh="准备好后登录" body="Your questions stay in this browser session." bodyZh="你的问题只保留在本次浏览器会话中。" />} />
             <Route path="/reading" element={<ReadingPage />} />
             <Route path="/card/:slug" element={<CardDetailPage />} />
             <Route path="/archive" element={<ArchivePage />} />

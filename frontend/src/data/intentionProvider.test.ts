@@ -15,11 +15,11 @@ describe("MockIntentionProvider", () => {
     const result = new MockIntentionProvider().recommend("示例：稳定的感情");
 
     expect(result.language).toBe("zh");
-    expect(result.culturalConnection).toContain("历史文本层");
+    expect(result.culturalConnection).toContain("观察和反思");
     expect(result.motifGuidance).toContain("原创视觉");
-    expect(result.inscriptionMeaning).toContain("古代引文");
+    expect(result.inscriptionMeaning).toContain("原创个人题词");
     expect(result.modernInterpretation).toContain("当代编辑解读");
-    expect(result.sourceAttribution).toContain("草稿/未审核");
+    expect(result.sourceAttribution).toContain("《");
     expect(result.suggestedInscription).not.toBe(result.classicalQuotation);
   });
 });

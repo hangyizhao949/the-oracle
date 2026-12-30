@@ -14,7 +14,7 @@ export function RevealedDemoCard({ card, onOpen }: { card: DemoCard; onOpen?: ()
       <h2>{card.title}</h2>
       <p className="revealed-card__tradition">{card.tradition}</p>
       <p>{card.note}</p>
-      <BilingualText as="span" className="revealed-card__demo" english="Demo card · editorial preview" chinese="演示卡片 · 编辑预览" />
+      <BilingualText as="span" className="revealed-card__demo" english="A perspective to explore" chinese="可以探索的视角" />
       <button className="button button--quiet revealed-card__open" onClick={onOpen} type="button"><BilingualText english="Open card" chinese="打开卡片" /> <span aria-hidden="true">↗</span></button>
     </article>
   );

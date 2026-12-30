@@ -28,7 +28,6 @@ export function AppShell({ children }: AppShellProps) {
       </header>
       <main>{children}</main>
       <footer className="site-footer">
-        <BilingualText english="Quietly made for honest questions." chinese="为真诚的问题安静而作。" />
         <BilingualText english="Reflection, not prediction." chinese="用于反思，而非预测。" />
       </footer>
     </div>

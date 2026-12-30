@@ -16,7 +16,7 @@ export function TraditionSelector({ value, onChange }: TraditionSelectorProps) {
       <select className="select-field" id="tradition" onChange={(event) => onChange(event.target.value)} value={value}>
         {traditions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
-      <p className="field-hint"><BilingualText english="Mixed-tradition readings are the default. This public demo uses local mock guidance and does not call the Reading API." chinese="混合传统阅读是默认选择。本公开演示使用本地模拟引导，不会调用阅读接口。" /></p>
+      <p className="field-hint"><BilingualText english="Mixed-tradition readings are the default." chinese="混合传统阅读是默认选择。" /></p>
     </div>
   );
 }

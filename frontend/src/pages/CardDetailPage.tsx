@@ -1,7 +1,6 @@
 import { useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { DemoBadge } from "../components/brand/DemoBadge";
 import { useDemoFlow } from "../components/flow/DemoFlowProvider";
 import { demoCards } from "../data/demoReading";
 import { BilingualText } from "../components/ui/BilingualText";
@@ -29,7 +28,6 @@ export function CardDetailPage() {
       <section className="card-detail container">
         <div className="card-detail__topline">
           <button className="text-link" onClick={() => navigate(-1)} type="button"><BilingualText english="← Back to the three cards" chinese="← 返回三张卡片" /></button>
-          <DemoBadge />
         </div>
         <div className="card-detail__layout">
           <div className="card-detail__visual-column">

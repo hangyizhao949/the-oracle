@@ -50,7 +50,7 @@ function validateRecommendation(
     compositionIds: [...recipe.compositionIds],
     explanation,
     suggestedInscription: payload.suggestedInscription ?? recipe.suggestedInscription,
-    inscriptionMeaning: payload.inscriptionMeaning ?? "Original personal writing for this Reading, not an ancient quotation.",
+    inscriptionMeaning: payload.inscriptionMeaning ?? "Original writing created for this Reading.",
     intentionUnderstanding: payload.intentionUnderstanding ?? "",
     recommendationReason: payload.recommendationReason ?? explanation,
     culturalConnection: payload.culturalConnection ?? (isChinese ? recipe.explanationZh ?? recipe.explanation : recipe.modernInterpretation),
@@ -73,22 +73,22 @@ export class MockIntentionProvider implements IntentionProvider {
         ? `我把你的问题理解为 / I hear your question as: ${intention.trim()}`
         : `I hear your question as: “${intention.trim()}”`;
     const reason = language === "zh"
-      ? "这个文化起点为你的问题提供一个原创编辑反思角度，而不是预言。你可以从当下能做的一步开始。"
-      : `${result.recipe.label} offers an original editorial composition frame for this question, not a prediction. Begin with one step you can observe or choose now.`;
+      ? "这个文化起点为你的问题提供一个编辑视角。你可以从当下能做的一步开始。"
+      : `${result.recipe.label} offers an editorial composition frame for this question. Begin with one step you can observe or choose now.`;
     return validateRecommendation(result.recipe, [...result.recipe.compositionIds], {
       language,
       intentionUnderstanding: understanding,
       recommendationReason: reason,
       culturalConnection: language === "zh"
-        ? "历史文本层与现代编辑解读保持分开；这次推荐只提供一个可以观察和反思的角度。"
+        ? "这次推荐提供一个可以观察和反思的角度。"
         : result.recipe.explanation,
       motifGuidance: language === "zh"
         ? result.recipe.motifGuidanceZh ?? `${result.recipe.label}的视觉素材是原创工作室隐喻，留出空间让你形成自己的理解。`
         : `The ${result.recipe.label.toLowerCase()} motifs are original studio metaphors that leave room for your own meaning.`,
       suggestedInscription: result.recipe.suggestedInscription,
       inscriptionMeaning: language === "zh"
-        ? "这是本次阅读的原创个人题词，不是古代引文。"
-        : "Original personal writing for this Reading, not an ancient quotation.",
+        ? "这是为本次阅读创作的原创个人题词。"
+        : "Original writing created for this Reading.",
       source: "mock-fallback",
       modernInterpretation: language === "zh" ? result.recipe.modernInterpretationZh : undefined,
       sourceAttribution: language === "zh" ? result.recipe.sourceAttributionZh : undefined,

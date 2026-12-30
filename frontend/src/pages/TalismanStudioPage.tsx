@@ -207,7 +207,7 @@ function loadDraft(): StudioConfig {
     compositionIds: [...recommendation.compositionIds],
     explanation: recommendation.explanation,
     suggestedInscription: recommendation.suggestedInscription,
-    inscriptionMeaning: "Original personal writing for this Reading, not an ancient quotation.",
+    inscriptionMeaning: "Original writing created for this Reading.",
     intentionUnderstanding: "",
     recommendationReason: recommendation.explanation,
     culturalConnection: recommendation.modernInterpretation,
@@ -608,7 +608,7 @@ export function TalismanStudioPage() {
             {selectedRecipe.label} <em>/ {selectedRecipe.symbol}</em>
           </p>
           <p className="studio-finish__lede">
-            <BilingualText english={`A personal composition inspired by ${selectedRecipe.label}, ${selectedRecipe.symbol}. The arrangement is your own creative work, not a historical talisman formula.`} chinese={`受${selectedRecipe.labelZh}（${selectedRecipe.symbol}）启发的个人构图。这个安排是你的创作，不是历史上的护符公式。`} />
+            <BilingualText english={`A personal composition inspired by ${selectedRecipe.label}, ${selectedRecipe.symbol}.`} chinese={`受${selectedRecipe.labelZh}（${selectedRecipe.symbol}）启发的个人构图。`} />
           </p>
           <div className="studio-finish__art">{artwork}</div>
           <div className="studio-finish__actions">
@@ -630,9 +630,6 @@ export function TalismanStudioPage() {
               <BilingualText english="Return to editing" chinese="返回编辑" />
             </button>
           </div>
-          <p className="studio-finish__note">
-            <BilingualText english="The source quotation and personal inscription remain separate. This prototype uses AI-generated MVP artwork with prototype provenance." chinese="来源引文与个人题词彼此分开。本原型使用 AI 生成的 MVP 艺术素材，并保留原型来源说明。" />
-          </p>
         </section>
       </main>
     );
@@ -648,7 +645,7 @@ export function TalismanStudioPage() {
             </p>
           </div>
           <span className="studio__saved" aria-live="polite">
-            <BilingualText english={saved ? "Saved in this browser" : "Public demo · mock guidance"} chinese={saved ? "已保存在此浏览器" : "公开演示 · 模拟引导"} />
+            <BilingualText english={saved ? "Saved in this browser" : "Ready to shape"} chinese={saved ? "已保存在此浏览器" : "准备塑形"} />
           </span>
         </header>
         <JourneyNav intention={config.intention} />
@@ -702,9 +699,6 @@ export function TalismanStudioPage() {
               ? <BilingualText english="Finding a starting point…" chinese="正在寻找文化起点……" />
               : <BilingualText english="Find a cultural starting point" chinese="寻找文化起点" />}
           </button>
-          <p className="studio-intention__note">
-            <BilingualText english="Recommendations are reflective editorial prompts, not predictions. Cultural records remain draft/unreviewed." chinese="推荐是用于反思的编辑提示，而非预言。文化记录仍为草稿 / 未审核。" />
-          </p>
         </section>
       </main>
     );
@@ -729,7 +723,7 @@ export function TalismanStudioPage() {
             <BilingualText english="Back to Guidance" chinese="返回引导" />
           </button>
           <span className="studio__saved" aria-live="polite">
-            <BilingualText english={saved ? "Saved in this browser" : "Public demo · mock guidance"} chinese={saved ? "已保存在此浏览器" : "公开演示 · 模拟引导"} />
+            <BilingualText english={saved ? "Saved in this browser" : "Ready to shape"} chinese={saved ? "已保存在此浏览器" : "准备塑形"} />
           </span>
           <button
             className="button button--quiet"
@@ -751,8 +745,8 @@ export function TalismanStudioPage() {
         </div>
         <span className="studio-intention__source">
           <BilingualText
-            english={config.recommendationSource === "openai_compatible" ? "Personalized guidance" : "Deterministic editorial fallback"}
-            chinese={config.recommendationSource === "openai_compatible" ? "个性化引导" : "确定性的编辑后备内容"}
+            english={config.recommendationSource === "openai_compatible" ? "Personalized guidance" : "Editorial guidance"}
+            chinese={config.recommendationSource === "openai_compatible" ? "个性化引导" : "编辑引导"}
           />
         </span>
       </section>
@@ -772,7 +766,7 @@ export function TalismanStudioPage() {
           </div>
           {config.guidance && <button className="studio-guidance-link" onClick={() => navigate("/studio/guidance")} type="button"><BilingualText english="Read the complete guidance →" chinese="阅读完整引导 →" /></button>}
           <div className="studio-culture">
-            <BilingualText as="strong" english="Historical layer · draft/unreviewed" chinese="历史文本 · 草稿 / 未审核" />
+            <BilingualText as="strong" english="Historical Source" chinese="历史原文" />
             <p>{selectedRecipe.classicalQuotation}</p>
             <small>{(() => {
               const sourceEnglish = config.guidance?.sourceAttribution ?? selectedRecipe.sourceAttribution;
@@ -783,7 +777,7 @@ export function TalismanStudioPage() {
             })()}</small>
           </div>
           <div className="studio-motif-meanings">
-            <BilingualText as="strong" english="Motif language" chinese="视觉隐喻" />
+            <BilingualText as="strong" english="Cultural Interpretation" chinese="文化解读" />
             <p><BilingualText english={config.guidance?.modernInterpretation ?? selectedRecipe.modernInterpretation} chinese={selectedRecipe.modernInterpretationZh ?? selectedRecipe.modernInterpretation} /></p>
           </div>
         </aside>
@@ -794,7 +788,7 @@ export function TalismanStudioPage() {
             <BilingualText english={previewExpanded ? "Close preview" : "Enlarge preview"} chinese={previewExpanded ? "关闭预览" : "放大预览"} />
           </button>
           <p className="studio__preview-note">
-            <BilingualText english={`${selectedCompositionRecipe.name} · prototype artwork`} chinese={`${selectedCompositionRecipe.nameZh} · 原型作品`} />
+            <BilingualText english={`${selectedCompositionRecipe.name} · artwork`} chinese={`${selectedCompositionRecipe.nameZh} · 艺术构图`} />
           </p>
         </section>
         <aside
@@ -895,7 +889,7 @@ export function TalismanStudioPage() {
             </div>}
             {activeTab === "inscription" && <div id="studio-panel-inscription" role="tabpanel">
               <fieldset>
-                <legend><BilingualText english="Classical and personal inscription placement" chinese="历史题词与个人题词位置" /></legend>
+                <legend><BilingualText english="Inscription placement" chinese="题词位置" /></legend>
                 <label><BilingualText english="Horizontal" chinese="水平" /><input aria-label="Inscription horizontal position" max="1" min="0" onChange={(event) => updateInscriptionPlacement({ x: Number(event.target.value) })} step="0.01" type="range" value={config.inscriptionPlacement.x} /></label>
                 <label><BilingualText english="Vertical" chinese="垂直" /><input aria-label="Inscription vertical position" max="1" min="0" onChange={(event) => updateInscriptionPlacement({ y: Number(event.target.value) })} step="0.01" type="range" value={config.inscriptionPlacement.y} /></label>
                 <label><BilingualText english="Rotation" chinese="旋转" /><input aria-label="Inscription rotation" max="24" min="-24" onChange={(event) => updateInscriptionPlacement({ rotation: Number(event.target.value) })} step="1" type="range" value={config.inscriptionPlacement.rotation} /></label>
@@ -923,7 +917,7 @@ export function TalismanStudioPage() {
                   value={config.seal.text}
                 />
               </label>
-              <BilingualText as="p" className="studio-control-help" english="1–6 Chinese characters or up to 32 Latin/Unicode characters. Contemporary prototype mark; not a historically authentic seal." chinese="支持 1–6 个汉字，或最多 32 个拉丁 / Unicode 字符。这是当代原型印记，并非历史上的真实印章。" />
+              <BilingualText as="p" className="studio-control-help" english="Use 1–6 Chinese characters or up to 32 Latin/Unicode characters." chinese="支持 1–6 个汉字，或最多 32 个拉丁 / Unicode 字符。" />
               <label className="studio-toggle"><input checked={config.seal.visible} onChange={(event) => updateSeal({ visible: event.target.checked })} type="checkbox" /> <BilingualText english="Show personal seal" chinese="显示个人印记" /></label>
               <fieldset>
                 <legend><BilingualText english="Seal style" chinese="印记样式" /></legend>

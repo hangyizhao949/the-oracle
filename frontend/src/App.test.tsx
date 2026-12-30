@@ -60,6 +60,7 @@ describe("Phase 5A shell", () => {
     expect(screen.getByText("创作你的护符")).toBeInTheDocument();
     expect(screen.getByText("THE JOURNEY")).toBeInTheDocument();
     expect(screen.getByText("旅程")).toBeInTheDocument();
+    expect(screen.queryByText(/Prototype compositions|draft cultural content/i)).not.toBeInTheDocument();
   });
 
   it("renders the culturally neutral studio landing artwork examples", () => {
@@ -81,8 +82,10 @@ describe("Phase 5A shell", () => {
     expect(screen.getByRole("combobox", { name: /tradition/i })).toHaveValue("oracle_decide");
     expect(screen.getByRole("button", { name: /open your reading/i })).toBeDisabled();
     expect(screen.getByText("0 / 500")).toBeInTheDocument();
-    expect(screen.getByText("Public demo · deterministic mock guidance · no live AI")).toBeInTheDocument();
-    expect(screen.getByText("公开演示 · 本地模拟引导 · 不调用实时 AI")).toBeInTheDocument();
+    expect(screen.getByText("Public demo · predefined editorial guidance · no live AI")).toBeInTheDocument();
+    expect(screen.getByText("公开演示 · 预设编辑引导 · 不使用实时 AI")).toBeInTheDocument();
+    expect(screen.getByText("Reflection, not prediction.")).toBeInTheDocument();
+    expect(screen.getByText("用于反思，而非预测。")).toBeInTheDocument();
   });
 
   it("provides placeholders for the later product surfaces", () => {
@@ -120,7 +123,8 @@ describe("Phase 5A shell", () => {
     await user.click(screen.getAllByRole("button", { name: /reveal the/i })[0]);
     await user.click(screen.getAllByRole("button", { name: /reveal the/i })[0]);
     expect(screen.getByRole("link", { name: /continue to reading/i })).toBeInTheDocument();
-    expect(screen.getByText("Public demo · deterministic mock guidance · no live AI")).toBeInTheDocument();
+    expect(screen.queryByText("Public demo · predefined editorial guidance · no live AI")).not.toBeInTheDocument();
+    expect(screen.getByText("Reflection, not prediction.")).toBeInTheDocument();
   });
 
   it("opens a revealed card detail and returns to the three-card composition", async () => {

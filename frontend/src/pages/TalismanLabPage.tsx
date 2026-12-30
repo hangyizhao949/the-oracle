@@ -31,11 +31,11 @@ export function TalismanLabPage() {
     <div className="talisman-lab page">
       <header className="talisman-lab__header container">
         <div>
-          <p className="eyebrow">INTERNAL VISUAL RENDERING LAB</p>
+          <p className="eyebrow">TALISMAN STUDIO · VISUAL EXPLORATION</p>
           <h1>Growth <em>/ 升</em></h1>
-          <p className="talisman-lab__intro">A deterministic composition study for Sheng, Hexagram 46. Provisional cultural content; not a published historical artifact.</p>
+          <p className="talisman-lab__intro">An ink-wash composition study for Sheng, Hexagram 46.</p>
         </div>
-        <div className="talisman-lab__meta"><span>SHENG · 46</span><span>FIXTURE V1</span><span>NO AI / NO PERSISTENCE</span></div>
+        <div className="talisman-lab__meta"><span>SHENG · 46</span></div>
       </header>
 
       <main className="talisman-lab__workspace container">
@@ -53,7 +53,7 @@ export function TalismanLabPage() {
         <section className="talisman-preview" aria-label="Growth artwork preview">
           <div className="talisman-preview__topline"><span>LIVE PREVIEW</span><span>{selectedComposition.label.toUpperCase()}</span></div>
           <GrowthArtwork classicalInscription={inscription} composition={composition} inscription="" palette={palette} seal={seal} visibleLayers={visibleLayers} />
-          <p className="talisman-preview__note">The renderer is authoritative structured SVG. The tree is a temporary integration fixture awaiting approved production artwork.</p>
+          <p className="talisman-preview__note">The composition is a structured ink-wash study.</p>
         </section>
 
         <aside className="talisman-panel talisman-panel--finish" aria-label="Artwork finishing controls">
@@ -63,7 +63,7 @@ export function TalismanLabPage() {
           </section>
           <section className="talisman-control-section">
             <div className="talisman-panel__heading"><span>04</span><h2>Inscription</h2></div>
-            <label className="control-field"><span>Classical text <em>provisional</em></span><textarea aria-label="Classical inscription" maxLength={120} onChange={(event) => setInscription(event.target.value)} value={inscription} /></label>
+            <label className="control-field"><span>Classical text</span><textarea aria-label="Classical inscription" maxLength={120} onChange={(event) => setInscription(event.target.value)} value={inscription} /></label>
             <label className="control-field"><span>Personal seal</span><input aria-label="Personal seal" maxLength={3} onChange={(event) => setSeal(event.target.value)} value={seal} /></label>
           </section>
           <button className="button button--quiet talisman-reset" onClick={reset} type="button">Reset configuration</button>
