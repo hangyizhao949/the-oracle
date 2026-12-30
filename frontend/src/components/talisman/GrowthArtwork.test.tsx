@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { GrowthArtwork } from "./GrowthArtwork";
+import { getInscriptionLayouts, GrowthArtwork } from "./GrowthArtwork";
 import { growthAssetManifest } from "../../data/talismanLab";
 import { artisticCompositions, culturalRecipes } from "../../data/culturalRecipes";
 
@@ -170,5 +170,40 @@ describe("GrowthArtwork", () => {
     expect(seal).toHaveAttribute("data-seal-layout", "auto");
     expect(seal.querySelectorAll("tspan")).toHaveLength(2);
     expect(seal.querySelector("text")?.getAttribute("style")).toContain("font-size");
+  });
+
+  it("keeps historical and personal inscriptions inside safe, separate bounds for every composition", () => {
+    const longChinese = "艮其背，不獲其身；行其庭，不見其人。无咎。";
+    const longEnglish = "A long personal inscription that should remain measurable and inside the portrait field";
+
+    artisticCompositions.forEach((composition) => {
+      const layouts = getInscriptionLayouts(composition.scene.inscription, longChinese, longEnglish);
+      expect(layouts.classical.y).toBeGreaterThan(0.08);
+      expect(layouts.classical.y).toBeLessThan(0.92);
+      expect(layouts.personal.y).toBeGreaterThan(0.08);
+      expect(layouts.personal.y).toBeLessThan(0.92);
+      expect(layouts.classical.y).not.toBe(layouts.personal.y);
+      expect(Math.abs(layouts.classical.y - layouts.personal.y)).toBeGreaterThan(0.04);
+      expect(layouts.classical.x).toBeGreaterThan(0.08);
+      expect(layouts.classical.x).toBeLessThan(0.92);
+    });
+  });
+
+  it("uses the same bounded layouts for preview text layers", () => {
+    const composition = artisticCompositions.find((item) => item.id === "steady-growth")!;
+    const { container } = render(
+      <GrowthArtwork
+        compositionScene={composition.scene}
+        classicalInscription="艮其背，不獲其身；行其庭，不見其人。无咎。"
+        inscription="A steady mark"
+      />,
+    );
+    const classical = container.querySelector('[data-testid="classical-inscription"]')!;
+    const personal = container.querySelector('[data-testid="personal-inscription"]')!;
+    expect(classical).toHaveAttribute("data-inscription-role", "historical");
+    expect(personal).toHaveAttribute("data-inscription-role", "personal");
+    expect(classical).toHaveAttribute("data-inscription-bounds", expect.stringContaining("safe"));
+    expect(personal).toHaveAttribute("data-inscription-bounds", expect.stringContaining("safe"));
+    expect(classical.getAttribute("transform")).not.toBe(personal.getAttribute("transform"));
   });
 });

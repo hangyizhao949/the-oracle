@@ -18,6 +18,16 @@ describe("cultural recipe engine", () => {
     expect(culturalRecipes.find((recipe) => recipe.id === "growth-sheng-46")?.classicalQuotation).toContain("地中生木");
   });
 
+  it("provides local bilingual editorial fields for every cultural starting point", () => {
+    for (const recipe of culturalRecipes) {
+      expect(recipe.labelZh).toBeTruthy();
+      expect(recipe.explanationZh).toBeTruthy();
+      expect(recipe.modernInterpretationZh).toBeTruthy();
+      expect(recipe.motifGuidanceZh).toBeTruthy();
+      expect(recipe.sourceAttributionZh).toBeTruthy();
+    }
+  });
+
   it("recommends deterministically from intention text without inventing records", () => {
     expect(recommendRecipe("Synthetic patience prompt").recipe.id).toBe("patience-jian-53");
     expect(recommendRecipe("Synthetic growth prompt").recipe.id).toBe("growth-sheng-46");

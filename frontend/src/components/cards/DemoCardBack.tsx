@@ -1,14 +1,17 @@
 import type { DemoCard } from "../../data/demoReading";
 import { ArtworkLayer } from "../art/ArtworkLayer";
+import { BilingualText } from "../ui/BilingualText";
+
+const positionZh: Record<string, string> = { "The Root": "根位", "The Veil": "帷幕", "The Way": "道路" };
 
 export function DemoCardBack({ card, onReveal }: { card: DemoCard; onReveal: () => void }) {
   return (
-    <button className="demo-card-back" onClick={onReveal} type="button" aria-label={`Reveal ${card.position}`}>
+    <button className="demo-card-back" onClick={onReveal} type="button" aria-label={`Reveal ${card.position} / 揭示${positionZh[card.position] ?? card.position}`}>
       <ArtworkLayer assetId="unified_card_back" className="demo-card-back__artwork">
         <span className="demo-card-back__rim" aria-hidden="true"><span>◌</span></span>
       </ArtworkLayer>
-      <span className="demo-card-back__label">{card.position}</span>
-      <span className="demo-card-back__hint">A neutral demo card</span>
+      <BilingualText as="span" className="demo-card-back__label" english={card.position} chinese={positionZh[card.position] ?? card.position} />
+      <BilingualText as="span" className="demo-card-back__hint" english="A neutral demo card" chinese="中性的演示卡片" />
     </button>
   );
 }

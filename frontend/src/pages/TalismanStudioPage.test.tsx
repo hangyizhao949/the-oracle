@@ -49,6 +49,19 @@ describe("TalismanStudioPage", () => {
     await waitFor(() => expect(window.localStorage.getItem("oracle:talisman-studio:v2")).toContain("My rising path"));
   });
 
+  it("shows bilingual intention and editor controls without changing the user text", async () => {
+    renderStudio();
+
+    expect(screen.getByText("Your intention")).toBeInTheDocument();
+    expect(screen.getByText("你的意图")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "A synthetic question" } });
+    fireEvent.click(screen.getByRole("button", { name: /find a cultural starting point/i }));
+    await waitFor(() => expect(screen.getByRole("heading", { name: /growth · 升 \/ sheng/i })).toBeInTheDocument());
+    expect(screen.getByText("Recommended compositions")).toBeInTheDocument();
+    expect(screen.getByText("推荐构图")).toBeInTheDocument();
+    expect(screen.getByText("A synthetic question")).toBeInTheDocument();
+  });
+
   it("does not revive a stale v1 draft with the Growth recipe", () => {
     window.localStorage.setItem("oracle:talisman-studio:v1", JSON.stringify({ version: 1, intention: "Synthetic patience prompt", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth" }));
 
@@ -121,7 +134,7 @@ describe("TalismanStudioPage", () => {
 
     renderStudio("/the-oracle/studio");
     expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /^reset$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /reset.*重置/i }));
     expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /升 \/ sheng/i })).not.toBeInTheDocument();
   });

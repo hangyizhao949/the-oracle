@@ -31,11 +31,13 @@ export type CulturalRecipe = {
 export type ArtisticCompositionRecipe = {
   id: string;
   name: string;
+  nameZh: string;
   intention: string;
   recipeId: string;
   assetIds: readonly string[];
   assetStatus: AssetStatus;
   description: string;
+  descriptionZh: string;
   focalPoint: string;
   negativeSpace: string;
   layerOrder: readonly string[];
@@ -99,6 +101,21 @@ const compositionRows: readonly (readonly [string, string, string, readonly stri
   ["still-waters", "Still Waters", "patience", ["flowing-water_001", "rocks_001", "willow_001"], "pending-assets", "Water moves quietly around what does not need to move.", "low horizontal flow", "upper-center inscription field", ["material", "background", "wash", "primary", "cultural", "inscription", "seal"]],
 ];
 
+const compositionTranslations: Record<string, { nameZh: string; descriptionZh: string }> = {
+  "steady-growth": { nameZh: "稳定生长", descriptionZh: "竹影从安静的山际升起，为题词留下呼吸的空间。" },
+  "rising-beyond": { nameZh: "向上而行", descriptionZh: "更高的地平线与晨光，指向画面之外的前行。" },
+  "mountain-sanctuary": { nameZh: "山中安所", descriptionZh: "有节制的山景保持深度，也守住中央的安静。" },
+  "quiet-shelter": { nameZh: "静默庇护", descriptionZh: "低处的庇护构图为静止而作，而不是为了炫目。" },
+  "together-in-flight": { nameZh: "同行而飞", descriptionZh: "两道轻盈的姿态共享空间，却不必合成一个形状。" },
+  "lotus-harmony": { nameZh: "莲与和鸣", descriptionZh: "水面的回响让关系在映照的空间中慢慢出现。" },
+  "breaking-dawn": { nameZh: "破晓", descriptionZh: "水与光在明亮的门槛处改变画面的方向。" },
+  "wings-of-change": { nameZh: "变化之翼", descriptionZh: "一处微小的移动，停留在更大的气息之中。" },
+  "returning-spring": { nameZh: "春回", descriptionZh: "新芽在淡而通透的晨间重新出现。" },
+  "plum-in-bloom": { nameZh: "梅枝初绽", descriptionZh: "冬枝承载着一丝克制而回返的色彩。" },
+  "long-journey": { nameZh: "长路", descriptionZh: "远方的地平线与有节奏的飞行，让时间保持开放。" },
+  "still-waters": { nameZh: "静水", descriptionZh: "水在不必移动之物周围安静地流过。" },
+};
+
 const compositionScenes: Record<string, CompositionScene> = {
   "steady-growth": { assetPlacements: { bamboo_001: { x: 0.3, y: 0.57, scale: 0.84, opacity: 0.96 }, mountain_001: { x: 0.63, y: 0.72, scale: 0.94, opacity: 0.76 }, rocks_001: { x: 0.7, y: 0.84, scale: 0.58, opacity: 0.74 }, mist_001: { x: 0.55, y: 0.56, scale: 0.9, opacity: 0.36 } }, inscription: { x: 0.66, y: 0.2, rotation: -3, orientation: "vertical", fontSize: 21, maxWidth: 260 }, seal: { x: 0.79, y: 0.86, size: 0.92 } },
   "rising-beyond": { assetPlacements: { pine_001: { x: 0.73, y: 0.52, scale: 0.88, opacity: 0.9 }, mountain_001: { x: 0.44, y: 0.74, scale: 1.08, opacity: 0.7 }, sunrise_001: { x: 0.7, y: 0.27, scale: 0.75, opacity: 0.55 }, clouds_001: { x: 0.37, y: 0.43, scale: 0.78, opacity: 0.34 } }, inscription: { x: 0.25, y: 0.27, rotation: 0, orientation: "horizontal", fontSize: 20, maxWidth: 340 }, seal: { x: 0.19, y: 0.82, size: 0.88 } },
@@ -114,7 +131,7 @@ const compositionScenes: Record<string, CompositionScene> = {
   "still-waters": { assetPlacements: { flowing_water_001: { x: 0.5, y: 0.78, scale: 0.98, opacity: 0.76 }, rocks_001: { x: 0.67, y: 0.79, scale: 0.62, opacity: 0.78 }, willow_001: { x: 0.25, y: 0.62, scale: 0.72, opacity: 0.82 } }, inscription: { x: 0.65, y: 0.21, rotation: 0, orientation: "vertical", fontSize: 19, maxWidth: 245 }, seal: { x: 0.23, y: 0.86, size: 0.82 } },
 };
 
-export const artisticCompositions: ArtisticCompositionRecipe[] = compositionRows.map(([id, name, intention, assetIds, _assetStatus, description, focalPoint, negativeSpace, layerOrder]) => ({ id, name, intention, recipeId: culturalRecipes.find((recipe) => recipe.intention === intention)?.id ?? "growth-sheng-46", assetIds, assetStatus: "available", description, focalPoint, negativeSpace, layerOrder, compatiblePalettes: ["celadon", "ink", "dawn", "cinnabar", "midnight"], scene: compositionScenes[id] ?? compositionScenes["steady-growth"] }));
+export const artisticCompositions: ArtisticCompositionRecipe[] = compositionRows.map(([id, name, intention, assetIds, _assetStatus, description, focalPoint, negativeSpace, layerOrder]) => ({ id, name, nameZh: compositionTranslations[id]?.nameZh ?? name, intention, recipeId: culturalRecipes.find((recipe) => recipe.intention === intention)?.id ?? "growth-sheng-46", assetIds, assetStatus: "available", description, descriptionZh: compositionTranslations[id]?.descriptionZh ?? description, focalPoint, negativeSpace, layerOrder, compatiblePalettes: ["celadon", "ink", "dawn", "cinnabar", "midnight"], scene: compositionScenes[id] ?? compositionScenes["steady-growth"] }));
 
 export function recommendRecipe(input: string): { recipe: CulturalRecipe; confidence: "direct" | "fallback"; matchedTheme: string; explanation: string } {
   const text = input.toLocaleLowerCase().trim();

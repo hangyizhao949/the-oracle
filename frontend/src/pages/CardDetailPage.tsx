@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { DemoBadge } from "../components/brand/DemoBadge";
 import { useDemoFlow } from "../components/flow/DemoFlowProvider";
 import { demoCards } from "../data/demoReading";
+import { BilingualText } from "../components/ui/BilingualText";
 
 export function CardDetailPage() {
   const { slug } = useParams();
@@ -27,7 +28,7 @@ export function CardDetailPage() {
       <div className="card-detail__atmosphere" aria-hidden="true"><span /><span /><span /></div>
       <section className="card-detail container">
         <div className="card-detail__topline">
-          <button className="text-link" onClick={() => navigate(-1)} type="button">← Back to the three cards</button>
+          <button className="text-link" onClick={() => navigate(-1)} type="button"><BilingualText english="← Back to the three cards" chinese="← 返回三张卡片" /></button>
           <DemoBadge />
         </div>
         <div className="card-detail__layout">
@@ -47,25 +48,25 @@ export function CardDetailPage() {
                 </span>
                 <span className="card-object__face card-object__back">
                   <span className="card-object__back-symbol" aria-hidden="true">◌</span>
-                  <span>Turn back to the question</span>
+                  <BilingualText as="span" english="Turn back to the question" chinese="翻回问题" />
                 </span>
               </button>
             </div>
-            <p className="card-detail__gesture">{isRevealed ? "Move across the card to feel its tilt. Select it to turn it." : "This demo card is shown as a preview."}</p>
+            <BilingualText as="p" className="card-detail__gesture" english={isRevealed ? "Move across the card to feel its tilt. Select it to turn it." : "This demo card is shown as a preview."} chinese={isRevealed ? "在卡片上移动，感受它的倾斜。点击即可翻转。" : "这张演示卡片仅作为预览。"} />
           </div>
           <article className="card-detail__copy">
-            <p className="eyebrow">{card.position} · {card.tradition}</p>
+            <BilingualText as="p" className="eyebrow" english={`${card.position} · ${card.tradition}`} chinese={`${card.position} · ${card.tradition}`} />
             <h1>{card.title}</h1>
             <p className="card-detail__essence">{card.essence}</p>
             <div className="card-detail__sections">
-              <section><h2>Light</h2><p>{card.light}</p></section>
-              <section><h2>Shadow</h2><p>{card.shadow}</p></section>
-              <section><h2>Guidance</h2><p>{card.guidance}</p></section>
+              <section><BilingualText as="h2" english="Light" chinese="光明" /><p>{card.light}</p></section>
+              <section><BilingualText as="h2" english="Shadow" chinese="阴影" /><p>{card.shadow}</p></section>
+              <section><BilingualText as="h2" english="Guidance" chinese="引导" /><p>{card.guidance}</p></section>
             </div>
-            <div className="card-detail__reflection"><span>Reflection</span><p>{card.reflectionQuestion}</p></div>
+            <div className="card-detail__reflection"><BilingualText as="span" english="Reflection" chinese="反思" /><p>{card.reflectionQuestion}</p></div>
             <div className="card-detail__actions">
-              <Link className="button button--primary" to="/reading">See the overall reading <span aria-hidden="true">↗</span></Link>
-              <Link className="text-link" to="/reveal">Return to all three cards</Link>
+              <Link className="button button--primary" to="/reading"><BilingualText english="See the overall reading" chinese="查看整体阅读" /> <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" to="/reveal"><BilingualText english="Return to all three cards" chinese="返回三张卡片" /></Link>
             </div>
           </article>
         </div>

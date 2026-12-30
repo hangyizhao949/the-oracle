@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type PointerEvent, type Ref } from "react";
 
 import { PersonalSeal, defaultPersonalSeal, type PersonalSealConfig } from "./PersonalSeal";
+import { BilingualText } from "../ui/BilingualText";
 import type { CompositionScene, CulturalRecipe } from "../../data/culturalRecipes";
 import { ARTWORK_HEIGHT, ARTWORK_WIDTH, getComposition, getPalette, growthAssetManifest, type CompositionKey, type GrowthAssetPlacement, type LayerKey, type PaletteKey } from "../../data/talismanLab";
 
@@ -27,6 +28,50 @@ type GrowthArtworkProps = {
   classicalInscription?: string;
   compositionScene?: CompositionScene;
 };
+
+export type InscriptionLayout = NonNullable<GrowthArtworkProps["inscriptionPlacement"]>;
+type InscriptionLayouts = { classical: InscriptionLayout; personal: InscriptionLayout };
+
+const INSCRIPTION_MARGIN = 0.085;
+const INSCRIPTION_GAP = 0.045;
+const clamp01 = (value: number, min = INSCRIPTION_MARGIN, max = 1 - INSCRIPTION_MARGIN) => {
+  if (min > max) return (min + max) / 2;
+  return Math.max(min, Math.min(max, value));
+};
+
+function estimatedTextExtent(text: string, layout: InscriptionLayout) {
+  const chars = Math.max(1, Array.from(text).length);
+  const lineHeight = layout.fontSize * 1.18;
+  if (layout.orientation === "vertical") return { width: layout.fontSize * 1.8, height: chars * lineHeight };
+  const lineCapacity = Math.max(1, Math.floor(layout.maxWidth / Math.max(layout.fontSize * .62, 1)));
+  const lines = Math.ceil(chars / lineCapacity);
+  return { width: Math.min(layout.maxWidth, chars * layout.fontSize * .62), height: lines * layout.fontSize * 1.45 };
+}
+
+/** Computes deterministic, portrait-field-safe positions shared by preview and export. */
+export function getInscriptionLayouts(base: InscriptionLayout, classicalText: string, personalText: string): InscriptionLayouts {
+  const classicalExtent = estimatedTextExtent(classicalText, base);
+  const personalExtent = estimatedTextExtent(personalText || " ", base);
+  const toRatio = (pixels: number, total: number) => pixels / total;
+  const classicalHalfHeight = toRatio(classicalExtent.height / 2, ARTWORK_HEIGHT);
+  const personalHalfHeight = toRatio(personalExtent.height / 2, ARTWORK_HEIGHT);
+  const gap = INSCRIPTION_GAP;
+  const anchorY = clamp01(base.y);
+  const classicalY = clamp01(anchorY, INSCRIPTION_MARGIN + classicalHalfHeight, 1 - INSCRIPTION_MARGIN - classicalHalfHeight);
+  const preferredPersonalY = classicalY + classicalHalfHeight + gap + personalHalfHeight;
+  const alternatePersonalY = classicalY - classicalHalfHeight - gap - personalHalfHeight;
+  const personalY = preferredPersonalY <= 1 - INSCRIPTION_MARGIN - personalHalfHeight
+    ? preferredPersonalY
+    : alternatePersonalY >= INSCRIPTION_MARGIN + personalHalfHeight
+      ? alternatePersonalY
+      : clamp01(preferredPersonalY, INSCRIPTION_MARGIN + personalHalfHeight, 1 - INSCRIPTION_MARGIN - personalHalfHeight);
+  const xMargin = toRatio(Math.max(classicalExtent.width, personalExtent.width) / 2, ARTWORK_WIDTH);
+  const safeX = clamp01(base.x, Math.max(INSCRIPTION_MARGIN, xMargin), 1 - Math.max(INSCRIPTION_MARGIN, xMargin));
+  return {
+    classical: { ...base, x: safeX, y: classicalY },
+    personal: { ...base, x: safeX, y: personalY },
+  };
+}
 
 // Kept as a compatibility fallback for the original rendering-lab route.
 // The Studio always supplies its active cultural recipe explicitly.
@@ -109,8 +154,12 @@ export function GrowthArtwork({ palette = "celadon", composition = "scroll", vis
   };
   const sealConfig: PersonalSealConfig = typeof seal === "string" ? { ...defaultPersonalSeal, text: seal } : seal;
   const inscriptionLayout = inscriptionPlacement ?? compositionScene?.inscription ?? { x: selectedComposition.inscription.x / 100, y: selectedComposition.inscription.y / 100, rotation: selectedComposition.inscription.rotation, orientation: "horizontal" as const, fontSize: 22, maxWidth: 320 };
-  const inscriptionX = inscriptionLayout.x * ARTWORK_WIDTH;
-  const inscriptionY = inscriptionLayout.y * ARTWORK_HEIGHT;
+  const historicalText = classicalInscription ?? recipe.classicalQuotation;
+  const inscriptionLayouts = getInscriptionLayouts(inscriptionLayout, historicalText, inscription);
+  const classicalX = inscriptionLayouts.classical.x * ARTWORK_WIDTH;
+  const classicalY = inscriptionLayouts.classical.y * ARTWORK_HEIGHT;
+  const personalX = inscriptionLayouts.personal.x * ARTWORK_WIDTH;
+  const personalY = inscriptionLayouts.personal.y * ARTWORK_HEIGHT;
 
   return (
     <div
@@ -161,13 +210,13 @@ export function GrowthArtwork({ palette = "celadon", composition = "scroll", vis
           {show("supporting") && !hideLegacyGeometry && <g className="growth-artwork__botanicals"><path d="M190 920 C163 844 173 764 215 711 C248 670 259 624 250 566" /><path d="M184 807 C220 787 244 759 257 726 M179 770 C147 745 129 718 124 683" /><path d="M730 926 C756 843 746 772 706 716 C679 678 672 635 685 591" /><path d="M738 812 C706 787 686 757 677 725 M739 772 C767 747 785 717 789 680" /></g>}
           {show("cultural") && <g className="growth-artwork__hexagram" aria-label={`${recipe.symbol} hexagram ${recipe.hexagramNumber}`} transform="translate(96 112)"><text className="growth-artwork__hexagram-label" x="0" y="0">{recipe.symbol.slice(0, 1)}</text>{recipe.lineStructure.map((line, index) => <g data-line={line} data-testid={`hexagram-line-${index + 1}`} key={`${line}-${index}`} transform={`translate(0 ${index * 28 + 34})`}>{line === "solid" ? <line x1="0" x2="80" y1="0" y2="0" /> : <><line x1="0" x2="34" y1="0" y2="0" /><line x1="46" x2="80" y1="0" y2="0" /></>}</g>)}</g>}
           {show("inscription") && <>
-            <text className={`growth-artwork__classical-inscription growth-artwork__inscription--${inscriptionLayout.orientation}`} data-testid="classical-inscription" fontSize={inscriptionLayout.fontSize} textAnchor="middle" style={{ writingMode: inscriptionLayout.orientation === "vertical" ? "vertical-rl" : "horizontal-tb" }} transform={`translate(${inscriptionX} ${inscriptionY}) rotate(${inscriptionLayout.rotation})`}>{classicalInscription ?? recipe.classicalQuotation}</text>
-            {inscription.trim() && <text className={`growth-artwork__inscription growth-artwork__inscription--${inscriptionLayout.orientation}`} data-testid="personal-inscription" fontSize={inscriptionLayout.fontSize} textAnchor="middle" style={{ writingMode: inscriptionLayout.orientation === "vertical" ? "vertical-rl" : "horizontal-tb" }} transform={`translate(${inscriptionX} ${inscriptionY + inscriptionLayout.fontSize * 1.8}) rotate(${inscriptionLayout.rotation})`}>{inscription}</text>}
+            <text className={`growth-artwork__classical-inscription growth-artwork__inscription--${inscriptionLayouts.classical.orientation}`} data-inscription-role="historical" data-inscription-bounds="safe" data-testid="classical-inscription" dominantBaseline="middle" fontSize={inscriptionLayouts.classical.fontSize} textAnchor="middle" style={{ writingMode: inscriptionLayouts.classical.orientation === "vertical" ? "vertical-rl" : "horizontal-tb" }} transform={`translate(${classicalX} ${classicalY}) rotate(${inscriptionLayouts.classical.rotation})`}>{historicalText}</text>
+            {inscription.trim() && <text className={`growth-artwork__inscription growth-artwork__inscription--${inscriptionLayouts.personal.orientation}`} data-inscription-role="personal" data-inscription-bounds="safe" data-testid="personal-inscription" dominantBaseline="middle" fontSize={inscriptionLayouts.personal.fontSize} textAnchor="middle" style={{ writingMode: inscriptionLayouts.personal.orientation === "vertical" ? "vertical-rl" : "horizontal-tb" }} transform={`translate(${personalX} ${personalY}) rotate(${inscriptionLayouts.personal.rotation})`}>{inscription}</text>}
           </>}
           {show("seal") && <PersonalSeal config={sealConfig} />}
         </g>
       </svg>
-      <div className="growth-artwork__caption"><span>PROTOTYPE / DRAFT CULTURAL CONTENT</span><small>{recipe.symbol} · Hexagram {recipe.hexagramNumber}</small></div>
+      <div className="growth-artwork__caption"><BilingualText english="PROTOTYPE / DRAFT CULTURAL CONTENT" chinese="原型 / 文化内容为草稿" /><small>{recipe.symbol} · Hexagram {recipe.hexagramNumber} / 第 {recipe.hexagramNumber} 卦</small></div>
     </div>
   );
 }

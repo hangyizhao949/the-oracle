@@ -30,7 +30,7 @@ export default function App() {
             <Route path="/ask" element={<AskPage />} />
             <Route path="/draw" element={<DrawPage />} />
             <Route path="/reveal" element={<RevealPage />} />
-            <Route path="/auth" element={<PlaceholderPage eyebrow="A private space" title="Sign in when you are ready" body="Authentication is intentionally not active in this preview. Your question stays in this browser session only." />} />
+            <Route path="/auth" element={<PlaceholderPage eyebrow="A private space" eyebrowZh="私人的空间" title="Sign in when you are ready" titleZh="准备好后登录" body="Authentication is intentionally not active in this preview. Your question stays in this browser session only." bodyZh="本演示有意未启用身份验证。你的问题只保留在本次浏览器会话中。" />} />
             <Route path="/reading" element={<ReadingPage />} />
             <Route path="/card/:slug" element={<CardDetailPage />} />
             <Route path="/archive" element={<ArchivePage />} />
@@ -39,7 +39,7 @@ export default function App() {
             <Route path="/studio/intention" element={<TalismanStudioPage key="studio-intention" />} />
             <Route path="/studio" element={<TalismanStudioPage key="studio-editor" />} />
             <Route path="/studio/guidance" element={<TalismanGuidancePage />} />
-            <Route path="*" element={<PlaceholderPage eyebrow="A quiet wrong turn" title="This page has not been drawn yet" body="Return to the beginning and make room for a different question." />} />
+            <Route path="*" element={<PlaceholderPage eyebrow="A quiet wrong turn" eyebrowZh="安静的岔路" title="This page has not been drawn yet" titleZh="这页还没有绘成" body="Return to the beginning and make room for a different question." bodyZh="回到起点，为另一个问题留出空间。" />} />
           </Routes>
         </AppShell>
       </DemoFlowProvider>

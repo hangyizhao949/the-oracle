@@ -71,6 +71,34 @@
 @media (max-width: 700px) { .talisman-lab__header { align-items: start; flex-direction: column; gap: 1.25rem; } .talisman-lab__meta { align-items: start; flex-direction: row; flex-wrap: wrap; } .talisman-lab__workspace { grid-template-columns: 1fr; } .talisman-panel--controls { order: 2; } .talisman-preview { order: 1; } .talisman-panel--finish { grid-column: auto; order: 3; } .talisman-panel--finish .talisman-control-section { display: block; width: auto; } .growth-artwork { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .growth-artwork * { animation: none !important; transition: none !important; } }
 
+/* Shared bilingual presentation: English carries the editorial hierarchy; Chinese
+   follows as a quieter companion so both remain visible without a language mode. */
+.bilingual-text { display: inline-flex; flex-direction: column; gap: .12rem; }
+.bilingual-text__english { display: block; }
+.bilingual-text__chinese { color: rgba(52,61,58,.68); display: block; font-family: var(--font-body); font-size: .82em; letter-spacing: 0; line-height: 1.35; text-transform: none; }
+.button .bilingual-text { align-items: center; }
+.button .bilingual-text__chinese { color: currentColor; opacity: .78; }
+.studio-home__copy h1 .bilingual-text { display: block; }
+.studio-home__copy h1 .bilingual-text__chinese { color: var(--color-sage); font-family: var(--font-display); font-size: .4em; font-style: normal; letter-spacing: .04em; margin-top: .45rem; }
+.studio-home__example .bilingual-text, .studio-home__section-heading .bilingual-text { display: block; }
+.studio-home__example .bilingual-text__chinese, .studio-home__section-heading .bilingual-text__chinese { font-size: .9em; }
+.studio-theme .bilingual-text, .studio-choice .bilingual-text { display: block; }
+.studio-choice--art .bilingual-text { grid-column: 2; }
+.studio-choice--art .bilingual-text + .bilingual-text { margin-top: -.1rem; }
+.studio-control-help .bilingual-text__chinese { margin-top: .25rem; }
+.guidance-card__eyebrow .bilingual-text__chinese, .studio-panel__eyebrow .bilingual-text__chinese, .eyebrow .bilingual-text__chinese { font-size: .84em; letter-spacing: .04em; }
+.guidance-card h2 small { color: var(--color-sage); display: block; font-family: var(--font-body); font-size: .62em; font-weight: 400; margin-top: .15rem; }
+
+/* The guidance header is intentionally compact; the evidence cards should enter
+   the first viewport instead of being pushed below a display headline. */
+.guidance-page { padding-top: clamp(.9rem, 2.4vw, 2rem); }
+.guidance-header { margin-bottom: .7rem; }
+.guidance-header h1 { font-size: clamp(1.45rem, 2.8vw, 2.5rem); line-height: 1.05; margin: .2rem 0 .45rem; }
+.guidance-header h1 .bilingual-text__chinese { color: var(--color-sage); font-size: .55em; }
+.guidance-intention { align-items: baseline; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .35rem; }
+.guidance-intention .bilingual-text__chinese { font-size: .76em; }
+.guidance-source .bilingual-text__chinese { font-size: .76em; }
+
 /* Release-candidate workspace: fit the full artwork on a standard desktop
    while letting only the editorial side panels scroll. */
 .studio { min-height: calc(100dvh - 5.75rem); padding: clamp(.75rem, 2dvh, 1.5rem) 0 1.5rem; }

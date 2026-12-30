@@ -13,7 +13,7 @@ The project explores how historical knowledge can be presented with care in a co
 ## What is included
 
 - A React/Vite studio journey for entering an intention and receiving a deterministic cultural starting point.
-- Six allowlisted I Ching starting recipes in the current private-preview flow, with stable hexagram identity and source notes.
+- Six allowlisted I Ching starting recipes in the current public-demo flow, with stable hexagram identity and source notes.
 - A guidance view that separates historical quotation, source attribution, contemporary interpretation, and personal inscription.
 - Twelve curated composition presets, six intention themes, local draft persistence, undo/redo, and client-side 1800 × 2400 PNG export.
 - A FastAPI + SQLAlchemy 2.0 backend with Alembic migrations, provenance-aware knowledge models, publication checks, and immutable Reading snapshots.

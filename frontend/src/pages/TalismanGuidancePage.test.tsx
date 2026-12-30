@@ -19,7 +19,8 @@ describe("TalismanGuidancePage", () => {
 
     render(<MemoryRouter><TalismanGuidancePage /></MemoryRouter>);
 
-    expect(screen.getByRole("heading", { name: /从你的问题开始/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /your guidance.*你的引导/i })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /从你的问题开始/ })).not.toBeInTheDocument();
     expect(screen.getAllByText(/示例：团队合作关系/)).toHaveLength(2);
     expect(screen.getAllByText(/历史文本/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/当代编辑解读/).length).toBeGreaterThanOrEqual(1);

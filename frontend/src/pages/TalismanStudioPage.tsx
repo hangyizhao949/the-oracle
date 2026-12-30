@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { GrowthArtwork } from "../components/talisman/GrowthArtwork";
 import { JourneyNav } from "../components/talisman/JourneyNav";
+import { BilingualText } from "../components/ui/BilingualText";
 import {
   defaultPersonalSeal,
   normalizeSealText,
@@ -346,7 +347,6 @@ export function TalismanStudioPage() {
     culturalRecipes.find((recipe) => recipe.id === config.recipeId) ??
     culturalRecipes[0];
   const acceptedIntention = config.acceptedIntention ?? config.intention;
-  const studioIsChinese = /[\u3400-\u9fff]/u.test(acceptedIntention);
   const selectedCompositionRecipe =
     getCompositionRecipe(config.compositionRecipeId) ?? artisticCompositions[0];
   const compositionAssetIds = selectedCompositionRecipe.assetIds;
@@ -602,15 +602,13 @@ export function TalismanStudioPage() {
     return (
       <main className="studio page">
         <section className="studio-finish container">
-          <p className="eyebrow">YOUR FINISHED ARTWORK</p>
-          <h1>Your finished artwork</h1>
+          <BilingualText as="p" className="eyebrow" english="YOUR FINISHED ARTWORK" chinese="你的完成作品" />
+          <h1><BilingualText english="Your finished artwork" chinese="你的完成作品" /></h1>
           <p className="studio-finish__title">
             {selectedRecipe.label} <em>/ {selectedRecipe.symbol}</em>
           </p>
           <p className="studio-finish__lede">
-            A personal composition inspired by {selectedRecipe.label},{" "}
-            {selectedRecipe.symbol}. The arrangement is your own creative work,
-            not a historical talisman formula.
+            <BilingualText english={`A personal composition inspired by ${selectedRecipe.label}, ${selectedRecipe.symbol}. The arrangement is your own creative work, not a historical talisman formula.`} chinese={`受${selectedRecipe.labelZh}（${selectedRecipe.symbol}）启发的个人构图。这个安排是你的创作，不是历史上的护符公式。`} />
           </p>
           <div className="studio-finish__art">{artwork}</div>
           <div className="studio-finish__actions">
@@ -622,20 +620,18 @@ export function TalismanStudioPage() {
               }
               type="button"
             >
-              Download PNG · 1800 × 2400
+              <BilingualText english="Download PNG · 1800 × 2400" chinese="下载 PNG · 1800 × 2400" />
             </button>
             <button
               className="button button--quiet"
               onClick={() => setFinished(false)}
               type="button"
             >
-              Return to editing
+              <BilingualText english="Return to editing" chinese="返回编辑" />
             </button>
           </div>
           <p className="studio-finish__note">
-            The source quotation and personal inscription remain separate. This
-            prototype uses AI-generated MVP artwork with internal-use-only
-            provenance.
+            <BilingualText english="The source quotation and personal inscription remain separate. This prototype uses AI-generated MVP artwork with prototype provenance." chinese="来源引文与个人题词彼此分开。本原型使用 AI 生成的 MVP 艺术素材，并保留原型来源说明。" />
           </p>
         </section>
       </main>
@@ -645,17 +641,14 @@ export function TalismanStudioPage() {
       <main className="studio page studio--intention">
         <header className="studio__header container">
           <div>
-            <p className="eyebrow">THE TALISMAN STUDIO</p>
-            <h1>
-              Give your wish <em>a form.</em>
-            </h1>
+          <BilingualText as="p" className="eyebrow" english="THE TALISMAN STUDIO" chinese="护符艺术工作室" />
+            <h1><BilingualText english={<><span>Give your wish</span> <em>a form.</em></>} chinese="让你的愿望成形。" /></h1>
             <p className="studio__lede">
-              Begin with a real intention. The Oracle offers a grounded cultural
-              starting point, then keeps the artistic decisions in your hands.
+              <BilingualText english="Begin with a real intention. The Oracle offers a grounded cultural starting point, then keeps the artistic decisions in your hands." chinese="从真实的意图开始。神谕提供有文化背景的起点，而创作的决定始终在你手中。" />
             </p>
           </div>
           <span className="studio__saved" aria-live="polite">
-            {saved ? "Saved in this browser" : "Private preview"}
+            <BilingualText english={saved ? "Saved in this browser" : "Public demo · mock guidance"} chinese={saved ? "已保存在此浏览器" : "公开演示 · 模拟引导"} />
           </span>
         </header>
         <JourneyNav intention={config.intention} />
@@ -664,7 +657,7 @@ export function TalismanStudioPage() {
           aria-label="Personal intention"
         >
           <label className="studio-intention__field">
-            <span>Your intention</span>
+            <BilingualText as="span" english="Your intention" chinese="你的意图" />
             <textarea
               aria-label="Your intention"
               maxLength={500}
@@ -694,7 +687,7 @@ export function TalismanStudioPage() {
                 }
                 type="button"
               >
-                <strong>{recipe.label}</strong>
+                <BilingualText as="strong" english={recipe.label} chinese={recipe.labelZh ?? recipe.label} />
                 <small>{recipe.symbol}</small>
               </button>
             ))}
@@ -706,12 +699,11 @@ export function TalismanStudioPage() {
             type="button"
           >
             {isRecommending
-              ? "Finding a starting point…"
-              : "Find a cultural starting point"}
+              ? <BilingualText english="Finding a starting point…" chinese="正在寻找文化起点……" />
+              : <BilingualText english="Find a cultural starting point" chinese="寻找文化起点" />}
           </button>
           <p className="studio-intention__note">
-            Recommendations are reflective editorial prompts, not predictions.
-            Cultural records remain draft/unreviewed.
+            <BilingualText english="Recommendations are reflective editorial prompts, not predictions. Cultural records remain draft/unreviewed." chinese="推荐是用于反思的编辑提示，而非预言。文化记录仍为草稿 / 未审核。" />
           </p>
         </section>
       </main>
@@ -723,10 +715,10 @@ export function TalismanStudioPage() {
     <main className="studio page">
       <header className="studio__header container studio__toolbar">
         <div>
-          <p className="eyebrow">THE TALISMAN STUDIO · EDITING</p>
-          <p className="studio__toolbar-title">
-            {selectedRecipe.label} <em>/ {selectedRecipe.symbol}</em>
-          </p>
+          <BilingualText as="p" className="eyebrow" english="THE TALISMAN STUDIO · EDITING" chinese="护符艺术工作室 · 编辑" />
+          <h2 className="studio__toolbar-title">
+            {selectedRecipe.label} · <em>{selectedRecipe.symbol}</em> <small lang="zh-Hans">{selectedRecipe.labelZh}</small>
+          </h2>
         </div>
         <div className="studio__toolbar-actions">
           <button
@@ -734,17 +726,17 @@ export function TalismanStudioPage() {
             onClick={() => navigate("/studio/guidance")}
             type="button"
           >
-            {studioIsChinese ? "返回引导" : "Back to Guidance"}
+            <BilingualText english="Back to Guidance" chinese="返回引导" />
           </button>
           <span className="studio__saved" aria-live="polite">
-            {saved ? "Saved in this browser" : "Private preview"}
+            <BilingualText english={saved ? "Saved in this browser" : "Public demo · mock guidance"} chinese={saved ? "已保存在此浏览器" : "公开演示 · 模拟引导"} />
           </span>
           <button
             className="button button--quiet"
             onClick={() => navigate("/studio/intention")}
             type="button"
           >
-            {studioIsChinese ? "修改意图" : "Change intention"}
+            <BilingualText english="Change intention" chinese="修改意图" />
           </button>
         </div>
       </header>
@@ -754,13 +746,14 @@ export function TalismanStudioPage() {
         aria-label="Current intention"
       >
         <div>
-          <span className="studio-intention__label">Your intention</span>
-          <p>{acceptedIntention || "Open intention"}</p>
+          <BilingualText as="span" className="studio-intention__label" english="Your intention" chinese="你的意图" />
+          <p>{acceptedIntention || <BilingualText english="Open intention" chinese="开始意图" />}</p>
         </div>
         <span className="studio-intention__source">
-          {config.recommendationSource === "openai_compatible"
-            ? "Personalized guidance"
-            : "Deterministic editorial fallback"}
+          <BilingualText
+            english={config.recommendationSource === "openai_compatible" ? "Personalized guidance" : "Deterministic editorial fallback"}
+            chinese={config.recommendationSource === "openai_compatible" ? "个性化引导" : "确定性的编辑后备内容"}
+          />
         </span>
       </section>
       <div className="studio__workspace container">
@@ -768,51 +761,57 @@ export function TalismanStudioPage() {
           className="studio-panel studio-panel--motifs"
           aria-label="Cultural recommendation"
         >
-          <p className="studio-panel__eyebrow">01 · CULTURAL STARTING POINT</p>
-          <h2>
-            {selectedRecipe.label} · {selectedRecipe.symbol}
-          </h2>
-          <p className="studio-panel__copy">{selectedRecipe.explanation}</p>
+          <BilingualText as="p" className="studio-panel__eyebrow" english="01 · CULTURAL STARTING POINT" chinese="01 · 文化起点" />
+          <p className="studio-panel__title">
+            {selectedRecipe.label} <small lang="zh-Hans">{selectedRecipe.labelZh}</small> · {selectedRecipe.symbol}
+          </p>
+          <p className="studio-panel__copy"><BilingualText english={selectedRecipe.explanation} chinese={selectedRecipe.explanationZh ?? selectedRecipe.explanation} /></p>
           <div className="studio-recommendation">
-            <strong>Why it is here</strong>
-            <p>{config.guidance?.recommendationReason ?? selectedRecipe.explanation}</p>
+            <BilingualText as="strong" english="Why it is here" chinese="为什么是这个角度" />
+            <p><BilingualText english={config.guidance?.recommendationReason ?? selectedRecipe.explanation} chinese={selectedRecipe.explanationZh ?? selectedRecipe.explanation} /></p>
           </div>
-          {config.guidance && <button className="studio-guidance-link" onClick={() => navigate("/studio/guidance")} type="button">Read the complete guidance →</button>}
+          {config.guidance && <button className="studio-guidance-link" onClick={() => navigate("/studio/guidance")} type="button"><BilingualText english="Read the complete guidance →" chinese="阅读完整引导 →" /></button>}
           <div className="studio-culture">
-            <strong>Historical layer · draft/unreviewed</strong>
+            <BilingualText as="strong" english="Historical layer · draft/unreviewed" chinese="历史文本 · 草稿 / 未审核" />
             <p>{selectedRecipe.classicalQuotation}</p>
-            <small>{config.guidance?.sourceAttribution ?? selectedRecipe.sourceAttribution}</small>
+            <small>{(() => {
+              const sourceEnglish = config.guidance?.sourceAttribution ?? selectedRecipe.sourceAttribution;
+              const sourceChinese = selectedRecipe.sourceAttributionZh ?? selectedRecipe.sourceAttribution;
+              return sourceEnglish === sourceChinese
+                ? <BilingualText english={sourceEnglish} chinese={`历史来源：${sourceChinese}`} />
+                : <BilingualText english={`Historical source: ${sourceEnglish}`} chinese={`历史来源：${sourceChinese}`} />;
+            })()}</small>
           </div>
           <div className="studio-motif-meanings">
-            <strong>Motif language</strong>
-            <p>{config.guidance?.modernInterpretation ?? selectedRecipe.modernInterpretation}</p>
+            <BilingualText as="strong" english="Motif language" chinese="视觉隐喻" />
+            <p><BilingualText english={config.guidance?.modernInterpretation ?? selectedRecipe.modernInterpretation} chinese={selectedRecipe.modernInterpretationZh ?? selectedRecipe.modernInterpretation} /></p>
           </div>
         </aside>
         <section className={`studio__preview${previewExpanded ? " studio__preview--expanded" : ""}`} aria-label="Artwork preview">
-          {previewExpanded && <button className="studio-preview-close button button--quiet" onClick={() => setPreviewExpanded(false)} type="button">Close enlarged preview</button>}
+          {previewExpanded && <button className="studio-preview-close button button--quiet" onClick={() => setPreviewExpanded(false)} type="button"><BilingualText english="Close enlarged preview" chinese="关闭放大预览" /></button>}
           {artwork}
           <button className="studio-preview-expand button button--quiet" onClick={() => setPreviewExpanded((value) => !value)} type="button">
-            {previewExpanded ? "Close preview" : "Enlarge preview"}
+            <BilingualText english={previewExpanded ? "Close preview" : "Enlarge preview"} chinese={previewExpanded ? "关闭预览" : "放大预览"} />
           </button>
           <p className="studio__preview-note">
-            {selectedCompositionRecipe.name} · prototype artwork
+            <BilingualText english={`${selectedCompositionRecipe.name} · prototype artwork`} chinese={`${selectedCompositionRecipe.nameZh} · 原型作品`} />
           </p>
         </section>
         <aside
           className="studio-panel studio-panel--controls"
           aria-label="Artwork customization"
         >
-          <div className="studio-control-tabs" role="tablist" aria-label="Artwork controls">
+          <div className="studio-control-tabs" role="tablist" aria-label="Artwork controls / 艺术控制">
             {(["composition", "palette", "inscription", "seal"] as const).map((tab) => (
               <button aria-controls={`studio-panel-${tab}`} aria-selected={activeTab === tab} className={`studio-control-tab${activeTab === tab ? " is-selected" : ""}`} key={tab} onClick={() => setActiveTab(tab)} role="tab" type="button">
-                {tab[0].toUpperCase() + tab.slice(1)}
+                <BilingualText english={tab[0].toUpperCase() + tab.slice(1)} chinese={{ composition: "构图", palette: "色彩", inscription: "题词", seal: "印记" }[tab]} />
               </button>
             ))}
           </div>
           <div className="studio-controls">
             {activeTab === "composition" && <div id="studio-panel-composition" role="tabpanel">
               <fieldset>
-                <legend>Recommended compositions</legend>
+                <legend><BilingualText english="Recommended compositions" chinese="推荐构图" /></legend>
                 <div className="studio-composition-grid">
                   {recommended.map((item) => (
                     <button
@@ -825,14 +824,14 @@ export function TalismanStudioPage() {
                         alt=""
                         src={growthAssetManifest[item.assetIds[0]]?.file ?? ""}
                       />
-                      <span>{item.name}</span>
-                      <small>{item.description}</small>
+                      <BilingualText as="span" english={item.name} chinese={item.nameZh} />
+                      <BilingualText as="small" english={item.description} chinese={item.descriptionZh} />
                     </button>
                   ))}
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Composition arrangement</legend>
+                <legend><BilingualText english="Composition arrangement" chinese="构图排列" /></legend>
                 <div className="studio-choice-list">
                   {compositions.map((item) => (
                     <button
@@ -841,13 +840,13 @@ export function TalismanStudioPage() {
                       onClick={() => update({ composition: item.key })}
                       type="button"
                     >
-                      {item.label}
+                      <BilingualText english={item.label} chinese={item.label === "Scroll" ? "卷轴" : item.label === "Panel" ? "画面" : item.label} />
                     </button>
                   ))}
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Editable layers</legend>
+                <legend><BilingualText english="Editable layers" chinese="可编辑图层" /></legend>
                 <div className="studio-layer-list">
                   {layerIds.map((id) => {
                     const label = id.replace(/_001$/u, "").replace(/[-_]/gu, " ");
@@ -855,7 +854,7 @@ export function TalismanStudioPage() {
                       <div className={`studio-layer${selectedLayerId === id ? " is-selected" : ""}`} key={id}>
                         <button className="studio-layer__select" onClick={() => setSelectedLayerId(id)} type="button" aria-pressed={selectedLayerId === id}>
                           <img alt="" src={growthAssetManifest[id]?.file ?? ""} />
-                          <span>Select layer · {label}</span>
+                          <BilingualText as="span" english={`Select layer · ${label}`} chinese={`选择图层 · ${label}`} />
                         </button>
                         <label className="studio-layer__visibility">
                           <input aria-label={`Show ${label}`} checked={!config.hiddenAssetIds.includes(id)} onChange={() => toggleLayer(id)} type="checkbox" />
@@ -866,18 +865,18 @@ export function TalismanStudioPage() {
                     );
                   })}
                 </div>
-                <p className="studio-selected-layer">Selected layer: {selectedLayerId.replace(/_001$/u, "").replace(/[-_]/gu, " ")}</p>
-                <label>Horizontal<input aria-label="Selected layer horizontal position" max="1" min="0" onChange={(event) => updatePlacement({ x: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.x} /></label>
-                <label>Vertical<input aria-label="Selected layer vertical position" max="1" min="0" onChange={(event) => updatePlacement({ y: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.y} /></label>
-                <label>Scale<input aria-label="Selected layer scale" max="1.35" min="0.45" onChange={(event) => updatePlacement({ scale: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.scale} /></label>
-                <label>Rotation<input aria-label="Selected layer rotation" max="24" min="-24" onChange={(event) => updatePlacement({ rotation: Number(event.target.value) })} step="1" type="range" value={selectedLayerPlacement.rotation} /></label>
-                <label>Opacity<input aria-label="Selected layer opacity" max="1" min="0" onChange={(event) => updatePlacement({ opacity: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.opacity} /></label>
-                <button className="button button--quiet studio-restore-button" onClick={restoreRecommended} type="button">Restore recommended composition</button>
+                <p className="studio-selected-layer"><BilingualText english={`Selected layer: ${selectedLayerId.replace(/_001$/u, "").replace(/[-_]/gu, " ")}`} chinese={`已选图层：${selectedLayerId.replace(/_001$/u, "").replace(/[-_]/gu, " ")}`} /></p>
+                <label><BilingualText english="Horizontal" chinese="水平" /><input aria-label="Selected layer horizontal position" max="1" min="0" onChange={(event) => updatePlacement({ x: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.x} /></label>
+                <label><BilingualText english="Vertical" chinese="垂直" /><input aria-label="Selected layer vertical position" max="1" min="0" onChange={(event) => updatePlacement({ y: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.y} /></label>
+                <label><BilingualText english="Scale" chinese="缩放" /><input aria-label="Selected layer scale" max="1.35" min="0.45" onChange={(event) => updatePlacement({ scale: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.scale} /></label>
+                <label><BilingualText english="Rotation" chinese="旋转" /><input aria-label="Selected layer rotation" max="24" min="-24" onChange={(event) => updatePlacement({ rotation: Number(event.target.value) })} step="1" type="range" value={selectedLayerPlacement.rotation} /></label>
+                <label><BilingualText english="Opacity" chinese="不透明度" /><input aria-label="Selected layer opacity" max="1" min="0" onChange={(event) => updatePlacement({ opacity: Number(event.target.value) })} step="0.01" type="range" value={selectedLayerPlacement.opacity} /></label>
+                <button className="button button--quiet studio-restore-button" onClick={restoreRecommended} type="button"><BilingualText english="Restore recommended composition" chinese="恢复推荐构图" /></button>
               </fieldset>
             </div>}
             {activeTab === "palette" && <div id="studio-panel-palette" role="tabpanel">
               <fieldset>
-                <legend>Palette</legend>
+                <legend><BilingualText english="Palette" chinese="色彩" /></legend>
                 <div className="studio-palette-list">
                   {palettes.map((item) => (
                     <button
@@ -888,7 +887,7 @@ export function TalismanStudioPage() {
                       type="button"
                     >
                       <i style={{ background: item.colors.ink }} />
-                      <span>{item.label}</span>
+                      <BilingualText as="span" english={item.label} chinese={{ celadon: "青瓷", ink: "淡墨", dawn: "朝霞", cinnabar: "朱砂", midnight: "夜色" }[item.key] ?? item.label} />
                     </button>
                   ))}
                 </div>
@@ -896,13 +895,13 @@ export function TalismanStudioPage() {
             </div>}
             {activeTab === "inscription" && <div id="studio-panel-inscription" role="tabpanel">
               <fieldset>
-                <legend>Classical and personal inscription placement</legend>
-                <label>Horizontal<input aria-label="Inscription horizontal position" max="1" min="0" onChange={(event) => updateInscriptionPlacement({ x: Number(event.target.value) })} step="0.01" type="range" value={config.inscriptionPlacement.x} /></label>
-                <label>Vertical<input aria-label="Inscription vertical position" max="1" min="0" onChange={(event) => updateInscriptionPlacement({ y: Number(event.target.value) })} step="0.01" type="range" value={config.inscriptionPlacement.y} /></label>
-                <label>Rotation<input aria-label="Inscription rotation" max="24" min="-24" onChange={(event) => updateInscriptionPlacement({ rotation: Number(event.target.value) })} step="1" type="range" value={config.inscriptionPlacement.rotation} /></label>
+                <legend><BilingualText english="Classical and personal inscription placement" chinese="历史题词与个人题词位置" /></legend>
+                <label><BilingualText english="Horizontal" chinese="水平" /><input aria-label="Inscription horizontal position" max="1" min="0" onChange={(event) => updateInscriptionPlacement({ x: Number(event.target.value) })} step="0.01" type="range" value={config.inscriptionPlacement.x} /></label>
+                <label><BilingualText english="Vertical" chinese="垂直" /><input aria-label="Inscription vertical position" max="1" min="0" onChange={(event) => updateInscriptionPlacement({ y: Number(event.target.value) })} step="0.01" type="range" value={config.inscriptionPlacement.y} /></label>
+                <label><BilingualText english="Rotation" chinese="旋转" /><input aria-label="Inscription rotation" max="24" min="-24" onChange={(event) => updateInscriptionPlacement({ rotation: Number(event.target.value) })} step="1" type="range" value={config.inscriptionPlacement.rotation} /></label>
               </fieldset>
               <label className="studio-field">
-                <span>Personal inscription</span>
+                <BilingualText as="span" english="Personal inscription" chinese="个人题词" />
                 <textarea
                   aria-label="Personal inscription"
                   maxLength={120}
@@ -912,11 +911,11 @@ export function TalismanStudioPage() {
                   value={config.inscription}
                 />
               </label>
-              <p className="studio-control-help">The classical quotation is kept separate from your personal inscription. The composition's safe area supports horizontal or traditional vertical text.</p>
+              <BilingualText as="p" className="studio-control-help" english="The classical quotation is kept separate from your personal inscription. The composition's safe area supports horizontal or traditional vertical text." chinese="历史引文与个人题词彼此分开。构图安全区支持横排或传统竖排文字。" />
             </div>}
             {activeTab === "seal" && <div id="studio-panel-seal" role="tabpanel">
               <label className="studio-field">
-                <span>Personal seal</span>
+                <BilingualText as="span" english="Personal seal" chinese="个人印记" />
                 <input
                   aria-label="Personal seal"
                   maxLength={32}
@@ -924,33 +923,33 @@ export function TalismanStudioPage() {
                   value={config.seal.text}
                 />
               </label>
-              <p className="studio-control-help">1–6 Chinese characters or up to 32 Latin/Unicode characters. Contemporary prototype mark; not a historically authentic seal.</p>
-              <label className="studio-toggle"><input checked={config.seal.visible} onChange={(event) => updateSeal({ visible: event.target.checked })} type="checkbox" /> Show personal seal</label>
+              <BilingualText as="p" className="studio-control-help" english="1–6 Chinese characters or up to 32 Latin/Unicode characters. Contemporary prototype mark; not a historically authentic seal." chinese="支持 1–6 个汉字，或最多 32 个拉丁 / Unicode 字符。这是当代原型印记，并非历史上的真实印章。" />
+              <label className="studio-toggle"><input checked={config.seal.visible} onChange={(event) => updateSeal({ visible: event.target.checked })} type="checkbox" /> <BilingualText english="Show personal seal" chinese="显示个人印记" /></label>
               <fieldset>
-                <legend>Seal style</legend>
+                <legend><BilingualText english="Seal style" chinese="印记样式" /></legend>
                 <div className="studio-choice-list">
-                  {(["vermilion", "reversed"] as const).map((style) => <button className={`studio-choice${config.seal.style === style ? " is-selected" : ""}`} key={style} onClick={() => updateSeal({ style })} type="button">{style === "vermilion" ? "Vermilion characters" : "Reversed white characters"}</button>)}
+                {(["vermilion", "reversed"] as const).map((style) => <button className={`studio-choice${config.seal.style === style ? " is-selected" : ""}`} key={style} onClick={() => updateSeal({ style })} type="button"><BilingualText english={style === "vermilion" ? "Vermilion characters" : "Reversed white characters"} chinese={style === "vermilion" ? "朱砂文字" : "反白文字"} /></button>)}
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Seal shape</legend>
+                <legend><BilingualText english="Seal shape" chinese="印记形状" /></legend>
                 <div className="studio-choice-list">
-                  {(["square", "horizontal", "vertical", "circle"] as const).map((shape) => <button className={`studio-choice${config.seal.shape === shape ? " is-selected" : ""}`} key={shape} onClick={() => updateSeal({ shape })} type="button">{shape[0].toUpperCase() + shape.slice(1)}</button>)}
+                {(["square", "horizontal", "vertical", "circle"] as const).map((shape) => <button className={`studio-choice${config.seal.shape === shape ? " is-selected" : ""}`} key={shape} onClick={() => updateSeal({ shape })} type="button"><BilingualText english={shape[0].toUpperCase() + shape.slice(1)} chinese={{ square: "方形", horizontal: "横向", vertical: "竖向", circle: "圆形" }[shape]} /></button>)}
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Text arrangement</legend>
+                <legend><BilingualText english="Text arrangement" chinese="文字排列" /></legend>
                 <div className="studio-choice-list">
-                  {(["auto", "single-line", "multiline"] as const).map((layout) => <button className={`studio-choice${(config.seal.layout ?? "auto") === layout ? " is-selected" : ""}`} key={layout} onClick={() => updateSeal({ layout })} type="button">{layout === "single-line" ? "Single line" : layout === "multiline" ? "Intentional multiline" : "Auto"}</button>)}
+                {(["auto", "single-line", "multiline"] as const).map((layout) => <button className={`studio-choice${(config.seal.layout ?? "auto") === layout ? " is-selected" : ""}`} key={layout} onClick={() => updateSeal({ layout })} type="button"><BilingualText english={layout === "single-line" ? "Single line" : layout === "multiline" ? "Intentional multiline" : "Auto"} chinese={layout === "single-line" ? "单行" : layout === "multiline" ? "有意换行" : "自动"} /></button>)}
                 </div>
-                <p className="studio-control-help">Latin names stay intact in Auto. Multiline wrapping is only used when you explicitly choose it.</p>
+                <BilingualText as="p" className="studio-control-help" english="Latin names stay intact in Auto. Multiline wrapping is only used when you explicitly choose it." chinese="自动模式会保持拉丁姓名完整。只有明确选择时才会换行。" />
               </fieldset>
               <fieldset>
-                <legend>Seal color and placement</legend>
-                {(["vermilion", "dark-red", "ink"] as const).map((color) => <button className={`studio-choice${config.seal.color === color ? " is-selected" : ""}`} key={color} onClick={() => updateSeal({ color })} type="button">{color}</button>)}
-                <label>Size<input aria-label="Seal size" max="1.35" min="0.65" onChange={(event) => updateSeal({ size: Number(event.target.value) })} step="0.01" type="range" value={config.seal.size} /></label>
-                <label>Horizontal<input aria-label="Seal horizontal position" max="0.92" min="0.08" onChange={(event) => updateSeal({ x: Number(event.target.value) })} step="0.01" type="range" value={config.seal.x} /></label>
-                <label>Vertical<input aria-label="Seal vertical position" max="0.92" min="0.08" onChange={(event) => updateSeal({ y: Number(event.target.value) })} step="0.01" type="range" value={config.seal.y} /></label>
+                <legend><BilingualText english="Seal color and placement" chinese="印记颜色与位置" /></legend>
+                {(["vermilion", "dark-red", "ink"] as const).map((color) => <button className={`studio-choice${config.seal.color === color ? " is-selected" : ""}`} key={color} onClick={() => updateSeal({ color })} type="button"><BilingualText english={color === "vermilion" ? "Vermilion" : color === "dark-red" ? "Dark red" : "Ink"} chinese={color === "vermilion" ? "朱砂" : color === "dark-red" ? "深红" : "墨色"} /></button>)}
+                <label><BilingualText english="Size" chinese="大小" /><input aria-label="Seal size / 印记大小" max="1.35" min="0.65" onChange={(event) => updateSeal({ size: Number(event.target.value) })} step="0.01" type="range" value={config.seal.size} /></label>
+                <label><BilingualText english="Horizontal" chinese="水平" /><input aria-label="Seal horizontal position / 印记水平位置" max="0.92" min="0.08" onChange={(event) => updateSeal({ x: Number(event.target.value) })} step="0.01" type="range" value={config.seal.x} /></label>
+                <label><BilingualText english="Vertical" chinese="垂直" /><input aria-label="Seal vertical position / 印记垂直位置" max="0.92" min="0.08" onChange={(event) => updateSeal({ y: Number(event.target.value) })} step="0.01" type="range" value={config.seal.y} /></label>
               </fieldset>
             </div>}
             </div>
@@ -961,7 +960,7 @@ export function TalismanStudioPage() {
               onClick={undo}
               type="button"
             >
-              Undo
+              <BilingualText english="Undo" chinese="撤销" />
             </button>
             <button
               className="button button--quiet"
@@ -969,14 +968,14 @@ export function TalismanStudioPage() {
               onClick={redo}
               type="button"
             >
-              Redo
+              <BilingualText english="Redo" chinese="重做" />
             </button>
             <button
               className="button button--quiet"
               onClick={reset}
               type="button"
             >
-              Reset
+              <BilingualText english="Reset" chinese="重置" />
             </button>
           </div>
           <button
@@ -984,7 +983,7 @@ export function TalismanStudioPage() {
             onClick={() => setFinished(true)}
             type="button"
           >
-            Finish Artwork
+            <BilingualText english="Finish Artwork" chinese="完成作品" />
           </button>
         </aside>
       </div>

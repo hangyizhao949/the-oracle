@@ -53,6 +53,15 @@ describe("Phase 5A shell", () => {
     expect(screen.queryByRole("link", { name: /^ask$/i })).not.toBeInTheDocument();
   });
 
+  it("presents the public demo shell bilingually", () => {
+    renderApp();
+
+    expect(screen.getByText("Create Your Talisman")).toBeInTheDocument();
+    expect(screen.getByText("创作你的护符")).toBeInTheDocument();
+    expect(screen.getByText("THE JOURNEY")).toBeInTheDocument();
+    expect(screen.getByText("旅程")).toBeInTheDocument();
+  });
+
   it("renders the culturally neutral studio landing artwork examples", () => {
     renderApp();
     expect(screen.getByLabelText(/finished talisman studio artwork examples/i)).toBeInTheDocument();
@@ -72,7 +81,8 @@ describe("Phase 5A shell", () => {
     expect(screen.getByRole("combobox", { name: /tradition/i })).toHaveValue("oracle_decide");
     expect(screen.getByRole("button", { name: /open your reading/i })).toBeDisabled();
     expect(screen.getByText("0 / 500")).toBeInTheDocument();
-    expect(screen.getByText(/demo preview/i)).toBeInTheDocument();
+    expect(screen.getByText("Public demo · deterministic mock guidance · no live AI")).toBeInTheDocument();
+    expect(screen.getByText("公开演示 · 本地模拟引导 · 不调用实时 AI")).toBeInTheDocument();
   });
 
   it("provides placeholders for the later product surfaces", () => {
@@ -110,7 +120,7 @@ describe("Phase 5A shell", () => {
     await user.click(screen.getAllByRole("button", { name: /reveal the/i })[0]);
     await user.click(screen.getAllByRole("button", { name: /reveal the/i })[0]);
     expect(screen.getByRole("link", { name: /continue to reading/i })).toBeInTheDocument();
-    expect(screen.getByText(/demo preview/i)).toBeInTheDocument();
+    expect(screen.getByText("Public demo · deterministic mock guidance · no live AI")).toBeInTheDocument();
   });
 
   it("opens a revealed card detail and returns to the three-card composition", async () => {
@@ -188,7 +198,7 @@ describe("GitHub Pages Studio navigation", () => {
 
     await user.click(screen.getByRole("button", { name: /back to guidance|返回引导/i }));
 
-    expect(await screen.findByRole("heading", { name: /starting point for your question/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /your guidance.*你的引导/i })).toBeInTheDocument();
     expect(screen.getByText("Synthetic protection prompt")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
   });
@@ -224,7 +234,7 @@ describe("GitHub Pages Studio navigation", () => {
 
   it.each([
     [/意图|Intention/i, /give your wish a form/i, "/the-oracle/studio/intention"],
-    [/引导|Guidance/i, /starting point for your question/i, "/the-oracle/studio/guidance"],
+    [/引导|Guidance/i, /your guidance.*你的引导/i, "/the-oracle/studio/guidance"],
     [/工作室|Studio/i, /艮 \/ gen/i, "/the-oracle/studio"],
   ] as const)("renders the destination for JourneyNav %s links under the GitHub Pages basename", async (linkName, destinationHeading, expectedHref) => {
     const user = userEvent.setup();
@@ -245,7 +255,7 @@ describe("GitHub Pages Studio navigation", () => {
     renderPagesApp("/the-oracle/studio");
 
     await user.click(screen.getByRole("button", { name: /back to guidance/i }));
-    expect(await screen.findByRole("heading", { name: /starting point for your question/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /your guidance.*你的引导/i })).toBeInTheDocument();
 
     window.history.back();
     await waitFor(() => expect(window.location.pathname).toBe("/the-oracle/studio"));
@@ -253,7 +263,7 @@ describe("GitHub Pages Studio navigation", () => {
 
     window.history.forward();
     await waitFor(() => expect(window.location.pathname).toBe("/the-oracle/studio/guidance"));
-    expect(screen.getByRole("heading", { name: /starting point for your question/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /your guidance.*你的引导/i })).toBeInTheDocument();
   });
 
   it("rehydrates the same recommendation after a Studio route refresh", () => {

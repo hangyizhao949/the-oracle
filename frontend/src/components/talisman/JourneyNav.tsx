@@ -1,5 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 
+import { BilingualText } from "../ui/BilingualText";
+
 const steps = [
   { key: "intention", path: "/studio/intention", en: "Intention", zh: "意图" },
   { key: "guidance", path: "/studio/guidance", en: "Guidance", zh: "引导" },
@@ -7,7 +9,6 @@ const steps = [
 ] as const;
 
 export function JourneyNav({ intention = "" }: { intention?: string }) {
-  const isChinese = /[\u3400-\u9fff]/u.test(intention);
   const location = useLocation();
   const active = location.pathname === "/studio/guidance"
     ? "guidance"
@@ -15,7 +16,7 @@ export function JourneyNav({ intention = "" }: { intention?: string }) {
       ? "intention"
       : "studio";
   return (
-    <nav className="journey-nav" aria-label={isChinese ? "阅读流程" : "Reading journey"}>
+    <nav className="journey-nav" aria-label="Reading journey / 阅读流程">
       {steps.map((step, index) => (
         <span className="journey-nav__item" key={step.key}>
           {index > 0 && <span className="journey-nav__divider" aria-hidden="true">/</span>}
@@ -24,7 +25,7 @@ export function JourneyNav({ intention = "" }: { intention?: string }) {
             className={active === step.key ? "is-active" : undefined}
             to={step.path}
           >
-            {isChinese ? step.zh : step.en}
+            <BilingualText english={step.en} chinese={step.zh} />
           </Link>
         </span>
       ))}
