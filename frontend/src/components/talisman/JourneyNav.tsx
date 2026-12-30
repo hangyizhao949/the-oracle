@@ -1,3 +1,5 @@
+import { Link, useLocation } from "react-router-dom";
+
 const steps = [
   { key: "intention", path: "/studio/intention", en: "Intention", zh: "意图" },
   { key: "guidance", path: "/studio/guidance", en: "Guidance", zh: "引导" },
@@ -6,9 +8,10 @@ const steps = [
 
 export function JourneyNav({ intention = "" }: { intention?: string }) {
   const isChinese = /[\u3400-\u9fff]/u.test(intention);
-  const active = window.location.pathname === "/studio/guidance"
+  const location = useLocation();
+  const active = location.pathname === "/studio/guidance"
     ? "guidance"
-    : window.location.pathname === "/studio/intention"
+    : location.pathname === "/studio/intention"
       ? "intention"
       : "studio";
   return (
@@ -16,13 +19,13 @@ export function JourneyNav({ intention = "" }: { intention?: string }) {
       {steps.map((step, index) => (
         <span className="journey-nav__item" key={step.key}>
           {index > 0 && <span className="journey-nav__divider" aria-hidden="true">/</span>}
-          <a
+          <Link
             aria-current={active === step.key ? "step" : undefined}
             className={active === step.key ? "is-active" : undefined}
-            href={step.path}
+            to={step.path}
           >
             {isChinese ? step.zh : step.en}
-          </a>
+          </Link>
         </span>
       ))}
     </nav>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { GrowthArtwork } from "../components/talisman/GrowthArtwork";
 import { JourneyNav } from "../components/talisman/JourneyNav";
@@ -325,29 +326,16 @@ export async function exportArtworkPng(
   }
 }
 
-/** Resolve an app-internal path against Vite's deployment base (e.g. /the-oracle/). */
-export function resolveAppPath(path: string, base = import.meta.env.BASE_URL || "/"): string {
-  const normalizedBase = base === "/" ? "" : base.replace(/\/+$/u, "");
-  const normalizedPath = `/${path.replace(/^\/+/, "")}`;
-  return `${normalizedBase}${normalizedPath}` || "/";
-}
-
-function isStudioIntentionPath(pathname: string): boolean {
-  return pathname.replace(/\/+$/u, "").endsWith("/studio/intention");
-}
-
 export function TalismanStudioPage() {
-  const navigate = (path: string) => {
-    window.history.pushState({}, "", resolveAppPath(path));
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  };
+  const navigate = useNavigate();
+  const location = useLocation();
   const [config, setConfig] = useState<StudioConfig>(loadDraft);
   const [past, setPast] = useState<StudioConfig[]>([]);
   const [future, setFuture] = useState<StudioConfig[]>([]);
   const [finished, setFinished] = useState(false);
   const [saved, setSaved] = useState(false);
   const [started, setStarted] = useState(() =>
-    !isStudioIntentionPath(window.location.pathname) && Boolean(config.intention.trim()),
+    location.pathname !== "/studio/intention" && Boolean(config.intention.trim()),
   );
   const [isRecommending, setIsRecommending] = useState(false);
   const [activeTab, setActiveTab] = useState<"composition" | "palette" | "inscription" | "seal">("composition");

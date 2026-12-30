@@ -1,8 +1,18 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { BrowserRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TalismanStudioPage } from "./TalismanStudioPage";
 import { MockIntentionProvider } from "../data/intentionProvider";
+
+function renderStudio(path = "/the-oracle/studio/intention") {
+  window.history.replaceState({}, "", path);
+  return render(
+    <BrowserRouter basename="/the-oracle">
+      <TalismanStudioPage />
+    </BrowserRouter>,
+  );
+}
 
 describe("TalismanStudioPage", () => {
   beforeEach(() => window.localStorage.clear());
@@ -12,7 +22,7 @@ describe("TalismanStudioPage", () => {
   });
 
   it("lets a user choose a motif, edit personal details, undo, and restore a draft", async () => {
-    render(<TalismanStudioPage />);
+    renderStudio();
 
     expect(screen.getByText(/your intention/i)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "Synthetic patience prompt" } });
@@ -42,7 +52,7 @@ describe("TalismanStudioPage", () => {
   it("does not revive a stale v1 draft with the Growth recipe", () => {
     window.localStorage.setItem("oracle:talisman-studio:v1", JSON.stringify({ version: 1, intention: "Synthetic patience prompt", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth" }));
 
-    render(<TalismanStudioPage />);
+    renderStudio();
 
     expect(screen.getByText(/your intention/i)).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /growth · 升/i })).not.toBeInTheDocument();
@@ -51,7 +61,7 @@ describe("TalismanStudioPage", () => {
   it("reconciles a v2 mock draft whose recipe no longer matches its intention", () => {
     window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({ version: 2, intention: "示例：等待事情展开", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth", recommendationSource: "mock-fallback" }));
 
-    render(<TalismanStudioPage />);
+    renderStudio("/the-oracle/studio");
 
     expect(screen.getByRole("heading", { name: /patience · 漸 \/ jian/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /growth · 升/i })).not.toBeInTheDocument();
@@ -72,7 +82,7 @@ describe("TalismanStudioPage", () => {
     }));
 
     const fetchSpy = vi.spyOn(window, "fetch");
-    render(<TalismanStudioPage />);
+    renderStudio("/the-oracle/studio");
 
     expect(screen.getByRole("heading", { name: /protection · 艮 \/ gen/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /growth · 升/i })).not.toBeInTheDocument();
@@ -83,7 +93,7 @@ describe("TalismanStudioPage", () => {
   });
 
   it("supports selecting, hiding, and transforming a non-primary layer", async () => {
-    render(<TalismanStudioPage />);
+    renderStudio();
     fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "Synthetic patience prompt" } });
     fireEvent.click(screen.getByRole("button", { name: /find a cultural starting point/i }));
     await waitFor(() => expect(screen.getByRole("heading", { name: /patience · 漸 \/ jian/i })).toBeInTheDocument());
@@ -109,7 +119,7 @@ describe("TalismanStudioPage", () => {
       acceptedRecommendation: accepted,
     }));
 
-    render(<TalismanStudioPage />);
+    renderStudio("/the-oracle/studio");
     expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^reset$/i }));
     expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
@@ -134,7 +144,7 @@ describe("TalismanStudioPage", () => {
       acceptedRecommendation: accepted,
     }));
 
-    render(<TalismanStudioPage />);
+    renderStudio("/the-oracle/studio");
     fireEvent.click(screen.getByRole("button", { name: buttonName }));
 
     expect(window.location.pathname).toBe(expectedPath);

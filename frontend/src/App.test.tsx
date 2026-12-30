@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -220,5 +220,51 @@ describe("GitHub Pages Studio navigation", () => {
 
     expect(await screen.findByRole("heading", { name: /patience/i })).toHaveTextContent("漸");
     expect(JSON.parse(window.localStorage.getItem("oracle:talisman-studio:v2") ?? "{}").recipeId).toBe("patience-jian-53");
+  });
+
+  it.each([
+    [/意图|Intention/i, /give your wish a form/i, "/the-oracle/studio/intention"],
+    [/引导|Guidance/i, /starting point for your question/i, "/the-oracle/studio/guidance"],
+    [/工作室|Studio/i, /艮 \/ gen/i, "/the-oracle/studio"],
+  ] as const)("renders the destination for JourneyNav %s links under the GitHub Pages basename", async (linkName, destinationHeading, expectedHref) => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/studio");
+
+    const link = screen.getByRole("link", { name: linkName });
+    expect(link).toHaveAttribute("href", expectedHref);
+    await user.click(link);
+
+    expect(await screen.findByRole("heading", { name: destinationHeading })).toBeInTheDocument();
+    expect(window.location.pathname).toMatch(/^\/the-oracle\/studio(?:\/intention|\/guidance)?$/u);
+  });
+
+  it("keeps the rendered recommendation through browser back and forward navigation", async () => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/studio");
+
+    await user.click(screen.getByRole("button", { name: /back to guidance/i }));
+    expect(await screen.findByRole("heading", { name: /starting point for your question/i })).toBeInTheDocument();
+
+    window.history.back();
+    await waitFor(() => expect(window.location.pathname).toBe("/the-oracle/studio"));
+    expect(screen.getByRole("button", { name: /back to guidance/i })).toBeInTheDocument();
+
+    window.history.forward();
+    await waitFor(() => expect(window.location.pathname).toBe("/the-oracle/studio/guidance"));
+    expect(screen.getByRole("heading", { name: /starting point for your question/i })).toBeInTheDocument();
+  });
+
+  it("rehydrates the same recommendation after a Studio route refresh", () => {
+    saveProtectionDraft();
+    const view = renderPagesApp("/the-oracle/studio");
+    expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
+
+    view.unmount();
+    renderPagesApp("/the-oracle/studio");
+
+    expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /升 \/ sheng/i })).not.toBeInTheDocument();
   });
 });
