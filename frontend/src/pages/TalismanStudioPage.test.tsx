@@ -11,7 +11,7 @@ describe("TalismanStudioPage", () => {
     render(<TalismanStudioPage />);
 
     expect(screen.getByText(/your intention/i)).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "I need patience while this unfolds" } });
+    fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "Synthetic patience prompt" } });
     fireEvent.click(screen.getByRole("button", { name: /find a cultural starting point/i }));
     await waitFor(() => expect(screen.getByRole("heading", { name: /patience · 漸 \/ jian/i })).toBeInTheDocument());
     expect(screen.getByText(/patience · 漸/i)).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe("TalismanStudioPage", () => {
   });
 
   it("does not revive a stale v1 draft with the Growth recipe", () => {
-    window.localStorage.setItem("oracle:talisman-studio:v1", JSON.stringify({ version: 1, intention: "I need patience", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth" }));
+    window.localStorage.setItem("oracle:talisman-studio:v1", JSON.stringify({ version: 1, intention: "Synthetic patience prompt", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth" }));
 
     render(<TalismanStudioPage />);
 
@@ -45,7 +45,7 @@ describe("TalismanStudioPage", () => {
   });
 
   it("reconciles a v2 mock draft whose recipe no longer matches its intention", () => {
-    window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({ version: 2, intention: "我愿意等待事情自然展开", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth", recommendationSource: "mock-fallback" }));
+    window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({ version: 2, intention: "示例：等待事情展开", recipeId: "growth-sheng-46", compositionRecipeId: "steady-growth", recommendationSource: "mock-fallback" }));
 
     render(<TalismanStudioPage />);
 
@@ -54,8 +54,8 @@ describe("TalismanStudioPage", () => {
   });
 
   it("uses the accepted recommendation snapshot instead of a stale Growth draft", () => {
-    const intention = "我希望保护自己的时间和边界";
-    const accepted = new MockIntentionProvider().recommend("我希望保护自己，远离外界干扰");
+    const intention = "示例：保护时间和边界";
+    const accepted = new MockIntentionProvider().recommend("示例：保护边界");
     expect(accepted.recipeId).toBe("protection-gen-52");
     window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
       version: 2,
@@ -80,7 +80,7 @@ describe("TalismanStudioPage", () => {
 
   it("supports selecting, hiding, and transforming a non-primary layer", async () => {
     render(<TalismanStudioPage />);
-    fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "I need patience" } });
+    fireEvent.change(screen.getByLabelText(/your intention/i), { target: { value: "Synthetic patience prompt" } });
     fireEvent.click(screen.getByRole("button", { name: /find a cultural starting point/i }));
     await waitFor(() => expect(screen.getByRole("heading", { name: /patience · 漸 \/ jian/i })).toBeInTheDocument());
 
@@ -94,10 +94,10 @@ describe("TalismanStudioPage", () => {
   });
 
   it("resets artwork edits without changing the accepted cultural identity", async () => {
-    const accepted = new MockIntentionProvider().recommend("我希望保护自己，远离外界干扰");
+    const accepted = new MockIntentionProvider().recommend("示例：保护边界");
     window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
       version: 2,
-      intention: "我希望保护自己的时间和边界",
+      intention: "示例：保护时间和边界",
       recipeId: accepted.recipeId,
       compositionRecipeId: accepted.compositionIds[0],
       recommendationSource: accepted.source,

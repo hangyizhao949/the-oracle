@@ -17,7 +17,7 @@ def test_catalog_contains_six_recipes_and_two_compositions_each() -> None:
 
 
 def test_fallback_recommendation_is_allowlisted_and_explicitly_fallback() -> None:
-    result = fallback_recommendation("I want to protect my energy")
+    result = fallback_recommendation("Synthetic protection prompt")
 
     assert result.recipe_id == "protection-gen-52"
     assert result.source == "mock-fallback"
@@ -25,23 +25,23 @@ def test_fallback_recommendation_is_allowlisted_and_explicitly_fallback() -> Non
 
 
 def test_fallback_recommendation_understands_chinese_intentions() -> None:
-    result = fallback_recommendation("无法工作的焦虑")
+    result = fallback_recommendation("示例：任务焦虑")
 
     assert result.recipe_id == "patience-jian-53"
     assert result.source == "mock-fallback"
-    assert "无法工作的焦虑" in result.explanation
+    assert "示例：任务焦虑" in result.explanation
 
 
 def test_fallback_recommendation_understands_stable_relationship_intention() -> None:
-    assert fallback_recommendation("我希望拥有一段稳定的感情").recipe_id == "connection-xian-31"
+    assert fallback_recommendation("示例：稳定的感情").recipe_id == "connection-xian-31"
 
 
 @pytest.mark.parametrize(
     ("intention", "recipe_id"),
     [
-        ("我想换工作，换一个方向", "transformation-ge-49"),
-        ("我愿意等待事情自然展开", "patience-jian-53"),
-        ("我想重新开始", "renewal-fu-24"),
+        ("示例：换工作方向", "transformation-ge-49"),
+        ("示例：等待事情展开", "patience-jian-53"),
+        ("示例：重新开始", "renewal-fu-24"),
     ],
 )
 def test_fallback_recommendation_keeps_chinese_intentions_distinct(intention: str, recipe_id: str) -> None:
@@ -54,7 +54,7 @@ def test_provider_result_cannot_introduce_unknown_recipe_or_composition() -> Non
 
 
 def test_fallback_contains_structured_guidance_and_canonical_provenance() -> None:
-    result = fallback_recommendation("我最近对自己的未来感到迷茫")
+    result = fallback_recommendation("示例：未来迷茫")
 
     assert result.language == "zh"
     assert result.schema_version == "talisman-guidance-v1"
@@ -65,7 +65,7 @@ def test_fallback_contains_structured_guidance_and_canonical_provenance() -> Non
 
 
 def test_chinese_fallback_localizes_editorial_and_source_layers_without_reusing_quote() -> None:
-    result = fallback_recommendation("我有很多想做的事情，却总是无法坚持完成")
+    result = fallback_recommendation("示例：任务完成困难")
 
     assert result.language == "zh"
     assert result.source == "mock-fallback"
@@ -76,7 +76,7 @@ def test_chinese_fallback_localizes_editorial_and_source_layers_without_reusing_
 
 
 def test_language_detection_handles_english_chinese_and_mixed_input() -> None:
-    assert detect_language("I need a new direction") == "en"
+    assert detect_language("Synthetic direction prompt") == "en"
     assert detect_language("我需要一个新的方向") == "zh"
     assert detect_language("我 need a new direction") == "mixed"
 
@@ -96,7 +96,7 @@ def test_provider_language_must_match_the_intention_language() -> None:
     }
 
     with pytest.raises(ValueError, match="language"):
-        validate_recommendation(payload, intention="我希望慢慢改变")
+        validate_recommendation(payload, intention="示例：慢慢改变")
 
 
 def test_provider_cannot_relabel_a_historical_excerpt_as_a_personal_inscription() -> None:
@@ -114,4 +114,4 @@ def test_provider_cannot_relabel_a_historical_excerpt_as_a_personal_inscription(
     }
 
     with pytest.raises(ValueError, match="historical quotation"):
-        validate_recommendation(payload, intention="我希望慢慢发展")
+        validate_recommendation(payload, intention="示例：慢慢发展")

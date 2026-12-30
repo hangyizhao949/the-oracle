@@ -1,10 +1,10 @@
 # THE ORACLE
 
-**v0.1.0-alpha · early-stage personal project · private portfolio preview**
+**v0.1.0-alpha · early-stage portfolio project**
 
 THE ORACLE is a quiet, culturally grounded reflection companion. It helps a person turn an everyday question into an editorially framed starting point, then shape that starting point into an original visual talisman. The project is intentionally a small, honest MVP: it offers perspectives for reflection, not deterministic fortune-telling.
 
-> This repository is an early portfolio release, not a production-ready application. Cultural records are draft/unreviewed, artwork is prototype material, and authentication, hosted persistence, and public operations are not complete.
+> This repository is an early-stage portfolio release, not a production-ready application. Cultural records are draft/unreviewed, artwork is prototype material, and authentication, hosted persistence, and public operations are not complete.
 
 ## Product motivation
 
@@ -147,7 +147,7 @@ PostgreSQL-backed tests require a separate `TEST_DATABASE_URL`; they must never 
 - The alpha is not production-ready and has no authentication, hosted archive, rate limiting, billing, or deployment configuration.
 - The current browser preview uses demo/local state rather than user-owned Reading persistence.
 - Most cultural cards remain draft/unreviewed and are not eligible for production Reading draws.
-- AI-generated artwork is approved only for internal prototype use; commercial licensing and historical-artwork clearance are unresolved.
+- Artwork provenance is documented, but generation/input rights and commercial clearance remain incomplete for some asset families; the artwork is prototype material rather than a rights-cleared commercial library.
 - Some source records and translations explicitly remain pending independent verification.
 - The visual editor is curated rather than a general-purpose design tool.
 
@@ -171,6 +171,7 @@ THE ORACLE presents historically situated materials alongside original modern ed
 - [Data governance](docs/data-governance.md)
 - [Cultural research dossiers](docs/)
 - [Artwork provenance notes](frontend/public/assets/README.md)
+- [License and provenance notices](LICENSE-NOTICES.md)
 
 ## License
 

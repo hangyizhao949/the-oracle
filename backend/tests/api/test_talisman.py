@@ -24,7 +24,7 @@ def test_talisman_endpoint_returns_validated_recommendation(monkeypatch) -> None
     )
     client = TestClient(app)
 
-    response = client.post("/api/v1/talisman/recommend", json={"intention": "I want to grow"})
+    response = client.post("/api/v1/talisman/recommend", json={"intention": "Synthetic growth prompt"})
 
     assert response.status_code == 200
     assert response.json()["recipe_id"] == "growth-sheng-46"
@@ -65,7 +65,7 @@ def test_talisman_recommendation_does_not_require_a_valid_database_url(monkeypat
 
     response = TestClient(app).post(
         "/api/v1/talisman/recommend",
-        json={"intention": "I want to find peace during a difficult transition."},
+        json={"intention": "Synthetic transition prompt"},
     )
 
     assert response.status_code == 200

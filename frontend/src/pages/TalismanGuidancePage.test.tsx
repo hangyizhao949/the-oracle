@@ -9,10 +9,10 @@ describe("TalismanGuidancePage", () => {
   beforeEach(() => window.localStorage.clear());
 
   it("shows the accepted intention, canonical historical layer, and original guidance separately", () => {
-    const guidance = new MockIntentionProvider().recommend("我希望和团队建立更加稳定、健康的合作关系。");
+    const guidance = new MockIntentionProvider().recommend("示例：团队合作关系");
     window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
       version: 2,
-      intention: "我希望和团队建立更加稳定、健康的合作关系。",
+      intention: "示例：团队合作关系",
       recipeId: guidance.recipeId,
       guidance,
     }));
@@ -20,7 +20,7 @@ describe("TalismanGuidancePage", () => {
     render(<MemoryRouter><TalismanGuidancePage /></MemoryRouter>);
 
     expect(screen.getByRole("heading", { name: /从你的问题开始/ })).toBeInTheDocument();
-    expect(screen.getAllByText(/我希望和团队建立更加稳定、健康的合作关系/)).toHaveLength(2);
+    expect(screen.getAllByText(/示例：团队合作关系/)).toHaveLength(2);
     expect(screen.getAllByText(/历史文本/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/当代编辑解读/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/原创个人题词/).length).toBeGreaterThanOrEqual(1);
@@ -29,10 +29,10 @@ describe("TalismanGuidancePage", () => {
   });
 
   it("keeps Chinese guidance labels coherent and renders the hexagram top-to-bottom", () => {
-    const guidance = new MockIntentionProvider().recommend("我希望拥有一段稳定的感情");
+    const guidance = new MockIntentionProvider().recommend("示例：稳定的感情");
     window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
       version: 2,
-      intention: "我希望拥有一段稳定的感情",
+      intention: "示例：稳定的感情",
       recipeId: guidance.recipeId,
       guidance,
     }));
@@ -48,10 +48,10 @@ describe("TalismanGuidancePage", () => {
   });
 
   it("prefers the accepted snapshot over stale top-level cultural metadata", () => {
-    const accepted = new MockIntentionProvider().recommend("我希望保护自己，远离外界干扰");
+    const accepted = new MockIntentionProvider().recommend("示例：保护边界");
     window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
       version: 2,
-      intention: "我希望保护自己的时间和边界",
+      intention: "示例：保护时间和边界",
       recipeId: "growth-sheng-46",
       guidance: accepted,
       acceptedRecommendation: accepted,

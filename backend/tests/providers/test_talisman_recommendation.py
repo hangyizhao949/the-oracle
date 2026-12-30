@@ -50,7 +50,7 @@ def test_recommendation_provider_validates_allowlisted_json_without_network() ->
         client=_FakeClient(json.dumps(_valid_payload())),
     )
 
-    result = provider.generate("I need patience")
+    result = provider.generate("Synthetic patience prompt")
 
     assert result.recipe_id == "patience-jian-53"
     assert result.source == "openai_compatible"
@@ -66,7 +66,7 @@ def test_recommendation_provider_accepts_a_fenced_json_object_without_relaxing_s
         client=_FakeClient(f"```json\n{json.dumps(_valid_payload())}\n```\n"),
     )
 
-    result = provider.generate("I need patience")
+    result = provider.generate("Synthetic patience prompt")
 
     assert result.source == "openai_compatible"
 
@@ -82,7 +82,7 @@ def test_provider_enables_json_mode_only_for_known_supported_hosts() -> None:
         client=client,
     )
 
-    provider.generate("I need patience")
+    provider.generate("Synthetic patience prompt")
 
     assert client.chat.completions.kwargs["response_format"] == {"type": "json_object"}
 
@@ -114,7 +114,7 @@ def test_provider_cannot_supply_fabricated_historical_quotation() -> None:
     )
 
     with pytest.raises(ProviderRecommendationError):
-        provider.generate("I need patience")
+        provider.generate("Synthetic patience prompt")
 
 
 def test_provider_prompt_requests_input_language_and_personal_context() -> None:
@@ -128,7 +128,7 @@ def test_provider_prompt_requests_input_language_and_personal_context() -> None:
         client=_FakeClient(json.dumps(payload)),
     )
 
-    provider.generate("我想慢慢找到方向")
+    provider.generate("示例：慢慢找到方向")
     messages = provider.client.chat.completions.kwargs["messages"]
     system = messages[0]["content"]
     assert "Simplified Chinese" in system

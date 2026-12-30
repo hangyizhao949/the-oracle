@@ -4,7 +4,7 @@ import { MockIntentionProvider, recommendIntention } from "./intentionProvider";
 
 describe("MockIntentionProvider", () => {
   it("returns only known recipe and composition identifiers", () => {
-    const recommendation = new MockIntentionProvider().recommend("I want to protect my energy");
+    const recommendation = new MockIntentionProvider().recommend("Synthetic protection prompt");
     expect(recommendation.source).toBe("mock-fallback");
     expect(recommendation.recipeId).toBe("protection-gen-52");
     expect(recommendation.compositionIds).toEqual(["mountain-sanctuary", "quiet-shelter"]);
@@ -12,7 +12,7 @@ describe("MockIntentionProvider", () => {
   });
 
   it("keeps deterministic Chinese guidance content in the input language", () => {
-    const result = new MockIntentionProvider().recommend("我希望拥有一段稳定的感情");
+    const result = new MockIntentionProvider().recommend("示例：稳定的感情");
 
     expect(result.language).toBe("zh");
     expect(result.culturalConnection).toContain("历史文本层");
@@ -28,7 +28,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("recommendIntention", () => {
   it("falls back to the deterministic catalog when no API base is configured", async () => {
-    const result = await recommendIntention("I want to grow into new work");
+    const result = await recommendIntention("Synthetic growth prompt");
     expect(result.recipeId).toBe("growth-sheng-46");
     expect(result.source).toBe("mock-fallback");
   });
@@ -37,7 +37,7 @@ describe("recommendIntention", () => {
     vi.stubEnv("VITE_API_BASE_URL", "http://api.test");
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({ recipe_id: "not-allowed", composition_ids: [] }), { status: 200 }));
 
-    const result = await recommendIntention("I want to grow");
+    const result = await recommendIntention("Synthetic growth prompt");
 
     expect(result.recipeId).toBe("growth-sheng-46");
     expect(result.source).toBe("mock-fallback");
@@ -60,7 +60,7 @@ describe("recommendIntention", () => {
       source: "openai_compatible",
     }), { status: 200 }));
 
-    const result = await recommendIntention("I need patience");
+    const result = await recommendIntention("Synthetic patience prompt");
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(result.recipeId).toBe("patience-jian-53");

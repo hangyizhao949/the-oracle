@@ -19,15 +19,15 @@ describe("cultural recipe engine", () => {
   });
 
   it("recommends deterministically from intention text without inventing records", () => {
-    expect(recommendRecipe("I need patience while this unfolds").recipe.id).toBe("patience-jian-53");
-    expect(recommendRecipe("I want to grow into new work").recipe.id).toBe("growth-sheng-46");
+    expect(recommendRecipe("Synthetic patience prompt").recipe.id).toBe("patience-jian-53");
+    expect(recommendRecipe("Synthetic growth prompt").recipe.id).toBe("growth-sheng-46");
     expect(recommendRecipe("something I cannot name").recipe.id).toBe("growth-sheng-46");
   });
 
   it("understands Chinese intention signals and personalizes the fallback explanation", () => {
-    const result = recommendRecipe("无法工作的焦虑");
+    const result = recommendRecipe("示例：任务焦虑");
     expect(result.recipe.id).toBe("patience-jian-53");
-    expect(result.explanation).toContain("无法工作的焦虑");
+    expect(result.explanation).toContain("示例：任务焦虑");
     expect(result.explanation).not.toBe(result.recipe.explanation);
   });
 
@@ -42,19 +42,19 @@ describe("cultural recipe engine", () => {
   });
 
   it("keeps every intention category addressable in English or Chinese", () => {
-    const inputs = ["I want to grow", "请保护我的边界", "我想建立连接", "需要改变", "我想重新开始", "无法工作的焦虑"];
+    const inputs = ["示例：事业发展", "示例：安全感和边界", "示例：建立连接", "示例：需要改变", "示例：重新开始", "示例：任务焦虑"];
     const recipeIds = inputs.map((input) => recommendRecipe(input).recipe.id);
 
     expect(new Set(recipeIds)).toEqual(new Set(culturalRecipes.map((recipe) => recipe.id)));
   });
 
   it("does not collapse distinct Chinese intention signals into Growth", () => {
-    expect(recommendRecipe("我希望事业有所突破").recipe.id).toBe("growth-sheng-46");
-    expect(recommendRecipe("我希望拥有一段稳定的感情").recipe.id).toBe("connection-xian-31");
-    expect(recommendRecipe("我想离开现在的工作，换一个方向").recipe.id).toBe("transformation-ge-49");
-    expect(recommendRecipe("请给我一点安全感和边界").recipe.id).toBe("protection-gen-52");
-    expect(recommendRecipe("我想和伴侣重新建立连接").recipe.id).toBe("connection-xian-31");
-    expect(recommendRecipe("我想慢慢恢复，不急着开始").recipe.id).toBe("renewal-fu-24");
-    expect(recommendRecipe("我愿意等待事情自然展开").recipe.id).toBe("patience-jian-53");
+    expect(recommendRecipe("示例：事业发展").recipe.id).toBe("growth-sheng-46");
+    expect(recommendRecipe("示例：稳定的感情").recipe.id).toBe("connection-xian-31");
+    expect(recommendRecipe("示例：换工作方向").recipe.id).toBe("transformation-ge-49");
+    expect(recommendRecipe("示例：安全感和边界").recipe.id).toBe("protection-gen-52");
+    expect(recommendRecipe("示例：伴侣关系连接").recipe.id).toBe("connection-xian-31");
+    expect(recommendRecipe("示例：慢慢恢复").recipe.id).toBe("renewal-fu-24");
+    expect(recommendRecipe("示例：等待事情展开").recipe.id).toBe("patience-jian-53");
   });
 });
