@@ -10,7 +10,7 @@ Each dossier separates: historical alphabets and inscriptions; Old English, Norw
 
 ## Source method
 
-Priority is given to manuscript catalogues, open scholarly editions, museum records, and accessible primary-language texts with section or stanza locators. The British Library catalogue documents the lost Cotton MS Otho B X and its Hickes facsimile for the Old English Rune Poem. Open Book Publishers' *Hávamál* provides Old Norse text and a named modern translation with stanza numbering. Hjalmar Lindroth's 1913 edition, accessed through the documented Icelandic Rune Poem source trail, records manuscript witnesses and variants.
+Priority is given to manuscript catalogues, open scholarly editions, museum records, and accessible primary-language texts with section or stanza locators. The British Library catalogue documents the lost Cotton MS Otho B X and its Hickes facsimile for the Old English Rune Poem. Open Book Publishers' *Hávamál* provides Old Norse text, stanza numbering, and an attributable modern translation that is consulted only as a locator and not reproduced in these dossiers. Hjalmar Lindroth's 1913 edition, accessed through the documented Icelandic Rune Poem source trail, records manuscript witnesses and variants.
 
 General cultural histories support chronology only; they do not verify an individual rune's title, image, inscription, or meaning. Pending access, uncertain readings, and reconstructed names stay explicitly pending.
 

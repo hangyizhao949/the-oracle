@@ -14,20 +14,20 @@
 
 | Claim | Exact locator / evidence | Source | Status and limitation |
 |---|---|---|---|
-| Óðinn describes hanging and being wounded before taking up runes | *Hávamál* stanzas 138–139; the Open Book Publishers edition prints Old Norse at pp. 112–113 and its English translation immediately below. | Edward Pettit (ed./trans.), *Hávamál: The Words of the High One*, Open Book Publishers, 2023, PDF https://books.openbookpublishers.com/10.11647/obp.0308.02.pdf | **Verified passage locator and wording in an accessible edition.** The modern translation is identified and published under CC BY-NC 4.0; alternate numbering and translations exist. |
+| Óðinn describes hanging and being wounded before taking up runes | *Hávamál* stanzas 138–139; the Open Book Publishers edition prints Old Norse at pp. 112–113 and provides an English translation below it. | Edward Pettit (ed./trans.), *Hávamál: The Words of the High One*, Open Book Publishers, 2023, PDF https://books.openbookpublishers.com/10.11647/obp.0308.02.pdf | **Verified passage locator in an accessible edition.** The translation is cited for attribution only and is not reproduced here; alternate numbering and translations exist. |
 | The poem names rune carving, reading, colouring, testing, invoking, offering, sending, and immolation | *Hávamál* stanza 144, followed by stanza 145's caution about over-offering. | Same Pettit edition, pp. 113–114, stanzas 144–145 | **Verified at stanza level.** The passage does not define a modern divination procedure or guarantee efficacy. |
 | The episode is often called Rúnatal | Modern editorial label for the runic passage, not a title visible in the medieval poem's text. | Open Book Publishers edition and standard scholarly usage | **Contextual label; not a historical claim about a separate ancient work.** |
 | The passage belongs to a manuscript tradition rather than an inscription | *Hávamál* is transmitted in the Poetic Edda manuscript tradition; the edition's introduction and apparatus should be consulted for manuscript details. | Same edition | **Broadly supported; exact manuscript folio and stemmatic claims remain pending this pass.** |
 
-## Verified historical quotations
+## Verified passage summaries (original English; not translations)
 
-The following short excerpts are recorded for provenance, not as permanent card text:
+The following summaries describe the checked stanzas in original THE ORACLE wording. They are not quotations or translations:
 
-- Stanza 139 (translation excerpt): “I peered down, I took up runes.”
-- Stanza 142 (translation excerpt): “Runes you will find and readable staves.”
-- Stanza 144 (translation excerpt): “Do you know how one must carve? Do you know how one must read?”
+- Stanza 139: After the ordeal, the speaker looks downward and takes up runes.
+- Stanza 142: The poem presents runes and readable signs as things that can be found.
+- Stanza 144: A sequence of questions concerns carving, reading, colouring, testing, invoking, offering, sending, and sacrifice.
 
-These are brief excerpts from the cited Open Book Publishers translation. The Old Norse text is independently visible in the same edition; translation choices such as *rúnar*, *ráða*, *fá*, *freista*, and *blóta* have semantic ranges and should not be collapsed into a fixed occult vocabulary.
+The Old Norse text is independently visible in the same edition. Translation choices such as *rúnar*, *ráða*, *fá*, *freista*, and *blóta* have semantic ranges and should not be collapsed into a fixed occult vocabulary.
 
 ## Conservative traditional meaning
 
@@ -58,7 +58,7 @@ This card is deliberately narrower than The World Tree: its historical center is
 - Do not treat Old Norse poem language as direct evidence for Elder Futhark rune names or meanings; the literary tradition is later and uses its own language and transmission history.
 - Modern Ásatrú and neopagan practice are contemporary religious movements, not interchangeable with medieval Norse religion.
 - Óðinn, ravens, and runes have been appropriated by extremist groups. That modern misuse should be contextualized without treating historical runes or the source poem as inherently extremist.
-- The excerpts above are limited quotations from a modern translation; no lengthy translation or manuscript image is reproduced.
+- The passage summaries above are original editorial paraphrases; no modern translation or manuscript image is reproduced.
 
 ## Evidence and publication state
 
