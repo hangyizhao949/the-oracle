@@ -325,9 +325,16 @@ export async function exportArtworkPng(
   }
 }
 
+/** Resolve an app-internal path against Vite's deployment base (e.g. /the-oracle/). */
+export function resolveAppPath(path: string, base = import.meta.env.BASE_URL || "/"): string {
+  const normalizedBase = base === "/" ? "" : base.replace(/\/+$/u, "");
+  const normalizedPath = `/${path.replace(/^\/+/, "")}`;
+  return `${normalizedBase}${normalizedPath}` || "/";
+}
+
 export function TalismanStudioPage() {
   const navigate = (path: string) => {
-    window.history.pushState({}, "", path);
+    window.history.pushState({}, "", resolveAppPath(path));
     window.dispatchEvent(new PopStateEvent("popstate"));
   };
   const [config, setConfig] = useState<StudioConfig>(loadDraft);

@@ -1,11 +1,15 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TalismanStudioPage } from "./TalismanStudioPage";
 import { MockIntentionProvider } from "../data/intentionProvider";
 
 describe("TalismanStudioPage", () => {
   beforeEach(() => window.localStorage.clear());
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    window.history.replaceState({}, "", "/");
+  });
 
   it("lets a user choose a motif, edit personal details, undo, and restore a draft", async () => {
     render(<TalismanStudioPage />);
@@ -110,5 +114,29 @@ describe("TalismanStudioPage", () => {
     fireEvent.click(screen.getByRole("button", { name: /^reset$/i }));
     expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /升 \/ sheng/i })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    [/back to guidance/i, "/the-oracle/studio/guidance"],
+    [/change intention/i, "/the-oracle/studio/intention"],
+  ] as const)("keeps the GitHub Pages basename when clicking %s", (buttonName, expectedPath) => {
+    vi.stubEnv("BASE_URL", "/the-oracle/");
+    const accepted = new MockIntentionProvider().recommend("Synthetic protection prompt");
+    window.history.replaceState({}, "", "/the-oracle/studio");
+    window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
+      version: 2,
+      intention: "Synthetic protection prompt",
+      acceptedIntention: "Synthetic protection prompt",
+      recipeId: accepted.recipeId,
+      compositionRecipeId: accepted.compositionIds[0],
+      recommendationSource: accepted.source,
+      guidance: accepted,
+      acceptedRecommendation: accepted,
+    }));
+
+    render(<TalismanStudioPage />);
+    fireEvent.click(screen.getByRole("button", { name: buttonName }));
+
+    expect(window.location.pathname).toBe(expectedPath);
   });
 });
