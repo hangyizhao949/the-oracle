@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (normally `http://localhost:5173`). Without `VITE_API_BASE_URL`, recommendations use the deterministic allowlisted fallback and make no network request. Set it only to a server-side API you control; credentials never belong in the frontend.
+Open the URL Vite prints (normally `http://localhost:5173`). Without `VITE_API_BASE_URL`, recommendations use the deterministic allowlisted fallback and make no network request. The GitHub Pages production build is always mock-only, even if a `VITE_API_BASE_URL` value is accidentally present. Credentials never belong in the frontend.
 
 ## Verification
 
@@ -20,7 +20,11 @@ npm run build
 
 The production build performs the TypeScript check before bundling. No frontend lint tool is configured; TypeScript, Vitest, and the production build are the release checks.
 
-Cultural records and quotations shown in the studio remain draft/unreviewed. Artwork is AI-generated prototype material with internal-use-only provenance; it is not commercial clearance or historical evidence.
+Cultural records and quotations shown in the studio remain draft/unreviewed. Artwork is prototype material with provenance and rights notes in the repository; it is not historical evidence or a claim of commercial clearance.
+
+## GitHub Pages build
+
+The repository workflow builds this directory with Vite's `/the-oracle/` base path and deploys it through GitHub Actions. It copies the built entry point to `404.html` so React Router direct links and refreshes continue to load. The online demo uses deterministic mock guidance and makes no backend or AI request.
 
 ## Release candidate container
 

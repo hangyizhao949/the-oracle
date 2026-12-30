@@ -98,10 +98,14 @@ export class MockIntentionProvider implements IntentionProvider {
 
 export const intentionProvider: IntentionProvider = new MockIntentionProvider();
 
+export function canUseRemoteRecommendation(env: { PROD?: boolean; VITE_API_BASE_URL?: string } = import.meta.env): boolean {
+  return env.PROD !== true && Boolean(env.VITE_API_BASE_URL?.trim());
+}
+
 /** Uses one server request when configured; all failures use the deterministic catalog without retries. */
 export async function recommendIntention(input: string): Promise<IntentionRecommendation> {
   const baseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
-  if (!baseUrl) return intentionProvider.recommend(input);
+  if (!canUseRemoteRecommendation() || !baseUrl) return intentionProvider.recommend(input);
   try {
     const response = await fetch(`${baseUrl.replace(/\/$/u, "")}/api/v1/talisman/recommend`, {
       body: JSON.stringify({ intention: input }),

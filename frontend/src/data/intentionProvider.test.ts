@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { MockIntentionProvider, recommendIntention } from "./intentionProvider";
+import { canUseRemoteRecommendation, MockIntentionProvider, recommendIntention } from "./intentionProvider";
 
 describe("MockIntentionProvider", () => {
   it("returns only known recipe and composition identifiers", () => {
@@ -27,6 +27,11 @@ describe("MockIntentionProvider", () => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("recommendIntention", () => {
+  it("disables remote recommendations for production builds even when a URL is configured", () => {
+    expect(canUseRemoteRecommendation({ PROD: true, VITE_API_BASE_URL: "https://example.invalid" })).toBe(false);
+    expect(canUseRemoteRecommendation({ PROD: false, VITE_API_BASE_URL: "https://example.invalid" })).toBe(true);
+  });
+
   it("falls back to the deterministic catalog when no API base is configured", async () => {
     const result = await recommendIntention("Synthetic growth prompt");
     expect(result.recipeId).toBe("growth-sheng-46");

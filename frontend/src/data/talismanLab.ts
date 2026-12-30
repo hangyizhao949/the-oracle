@@ -1,3 +1,5 @@
+import { publicAssetPath } from "./publicAsset";
+
 export type PaletteKey = "cinnabar" | "celadon" | "ink" | "midnight" | "dawn";
 export type CompositionKey = "scroll" | "seal" | "flow";
 
@@ -85,7 +87,7 @@ export type GrowthAssetPlacement = {
 
 const suppliedGrowthAsset = (asset: Omit<GrowthAsset, "file" | "status" | "source" | "rights"> & { directory: string; filename?: string }): GrowthAsset => ({
   ...asset,
-  file: `/assets/talisman/growth/${asset.directory}/${asset.filename ?? `${asset.id}.png`}`,
+  file: publicAssetPath(`/assets/talisman/growth/${asset.directory}/${asset.filename ?? `${asset.id}.png`}`),
   source: "User-supplied AI-generated/procedurally prepared MVP test asset; source sheet provenance recorded in README.txt",
   rights: "Approved for internal prototype integration only; commercial clearance and visual QA incomplete",
   status: "approved",
@@ -127,7 +129,7 @@ export const growthAssetManifest: Record<string, GrowthAsset> & {
 // files, preserving existing compositions and local drafts.
 const batch2Asset = (id: string, filename: string, nativeDimensions: { width: number; height: number }, semanticColorRole: GrowthAsset["semanticColorRole"], options: Partial<Pick<GrowthAsset, "recoloring" | "anchor" | "scale" | "opacity" | "zIndex">> = {}): GrowthAsset => ({
   id,
-  file: `/assets/talisman/batch2/${filename}`,
+  file: publicAssetPath(`/assets/talisman/batch2/${filename}`),
   format: "png",
   nativeDimensions,
   viewBox: null,
@@ -179,9 +181,9 @@ for (const asset of batch2Assets) growthAssetManifest[asset.id] = asset;
 
 // Stable recipe aliases. The new package deliberately replaces the contaminated
 // mountain/wash crops without changing recipe IDs or saved draft references.
-growthAssetManifest.mountain_001 = { ...growthAssetManifest.distant_mountain_001, id: "mountain_001", file: "/assets/talisman/growth/illustrations/mountain_001.png", semanticColorRole: "background", zIndex: 10 };
-growthAssetManifest.wash_001 = { ...growthAssetManifest.ink_wash_001, id: "wash_001", file: "/assets/talisman/growth/washes/wash_001.png", semanticColorRole: "wash", zIndex: 20 };
-growthAssetManifest.paper_001 = { ...growthAssetManifest.xuan_paper_001, id: "paper_001", file: "/assets/talisman/growth/textures/paper_001.png", semanticColorRole: "material" };
+growthAssetManifest.mountain_001 = { ...growthAssetManifest.distant_mountain_001, id: "mountain_001", file: publicAssetPath("/assets/talisman/growth/illustrations/mountain_001.png"), semanticColorRole: "background", zIndex: 10 };
+growthAssetManifest.wash_001 = { ...growthAssetManifest.ink_wash_001, id: "wash_001", file: publicAssetPath("/assets/talisman/growth/washes/wash_001.png"), semanticColorRole: "wash", zIndex: 20 };
+growthAssetManifest.paper_001 = { ...growthAssetManifest.xuan_paper_001, id: "paper_001", file: publicAssetPath("/assets/talisman/growth/textures/paper_001.png"), semanticColorRole: "material" };
 growthAssetManifest["auspicious-clouds_001"] = { ...growthAssetManifest.cloud_001, id: "auspicious-clouds_001" };
 growthAssetManifest["clouds_001"] = { ...growthAssetManifest.cloud_001, id: "clouds_001" };
 growthAssetManifest["branch_001"] = { ...growthAssetManifest.willow_001, id: "branch_001" };

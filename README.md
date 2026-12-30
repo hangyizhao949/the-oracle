@@ -28,6 +28,10 @@ The project explores how historical knowledge can be presented with care in a co
 
 The demo keeps state in the current browser. It does not require sign-in and does not claim to save a private archive.
 
+## Public frontend demo
+
+The GitHub Pages build is a static, frontend-only demo at `https://hangyizhao949.github.io/the-oracle/`. It uses deterministic mock guidance only: it has no backend URL, database, API key, or external AI request.
+
 ## Screenshots
 
 These screenshots are local mock-mode captures using the sample intention above. They contain no private user data and are illustrative of the alpha experience:
@@ -41,8 +45,8 @@ These screenshots are local mock-mode captures using the sample intention above.
 ## Architecture
 
 ```text
-React + Vite frontend
-        │  optional VITE_API_BASE_URL
+React + Vite frontend (GitHub Pages build is mock-only)
+        │  optional local development API only
         ▼
 FastAPI API ── services/providers ── PostgreSQL 16
         │
@@ -172,6 +176,10 @@ THE ORACLE presents historically situated materials alongside original modern ed
 - [Cultural research dossiers](docs/)
 - [Artwork provenance notes](frontend/public/assets/README.md)
 - [License and provenance notices](LICENSE-NOTICES.md)
+
+### Enable GitHub Pages (maintainer step)
+
+After reviewing the release snapshot, push `main` and select **Settings → Pages → Source: GitHub Actions** in the repository. The workflow at `.github/workflows/deploy-pages.yml` builds `frontend/`, runs its tests, creates the `/the-oracle/` subpath bundle and SPA `404.html`, then deploys the static artifact. No repository or environment secrets are required.
 
 ## License
 

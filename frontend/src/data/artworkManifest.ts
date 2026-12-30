@@ -1,3 +1,5 @@
+import { publicAssetPath } from "./publicAsset";
+
 export type ArtworkStatus = "conceptual" | "placeholder" | "approved";
 export type ArtworkVisualLanguage = "neutral" | "tradition-specific";
 export type ArtworkProvenance = "original-conceptual" | "user-supplied-ai-concept" | "unknown";
@@ -44,8 +46,8 @@ const suppliedPrototype = (entry: Omit<ArtworkManifestEntry, "status" | "source"
 export const artworkManifest: Record<string, ArtworkManifestEntry> = {
   hero_environment: {
     id: "hero_environment",
-    path: "/assets/brand/home-hero-background.webp",
-    mobilePath: "/assets/brand/home-hero-background.webp",
+    path: publicAssetPath("/assets/brand/home-hero-background.webp"),
+    mobilePath: publicAssetPath("/assets/brand/home-hero-background.webp"),
     intendedFor: "Home / hero environment",
     status: "approved",
     source: "User-supplied AI-generated conceptual artwork",
@@ -60,8 +62,8 @@ export const artworkManifest: Record<string, ArtworkManifestEntry> = {
   },
   manuscript_environment: {
     id: "manuscript_environment",
-    path: "/assets/atmosphere/manuscript-environment.webp",
-    mobilePath: "/assets/atmosphere/manuscript-environment.webp",
+    path: publicAssetPath("/assets/atmosphere/manuscript-environment.webp"),
+    mobilePath: publicAssetPath("/assets/atmosphere/manuscript-environment.webp"),
     intendedFor: "Ask / manuscript environment",
     status: "approved",
     source: "User-supplied AI-generated conceptual artwork",
@@ -82,10 +84,10 @@ export const artworkManifest: Record<string, ArtworkManifestEntry> = {
   emerald_tablet_card_art: placeholder({ id: "emerald_tablet_card_art", intendedFor: "Reveal / Reading / The Emerald Tablet artwork", tradition: "Alchemy / Hermetic", card: "The Emerald Tablet", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }, "tradition-specific"),
   the_star_card_art: placeholder({ id: "the_star_card_art", intendedFor: "Reveal / Reading / The Star artwork", tradition: "Tarot", card: "The Star", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }, "tradition-specific"),
   growth_primary_fixture: placeholder({ id: "growth_primary_fixture", intendedFor: "Studio Lab / Growth primary illustration", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }, "tradition-specific"),
-  growth_bamboo_001: suppliedPrototype({ id: "growth_bamboo_001", path: "/assets/talisman/growth/illustrations/bamboo_001.png", intendedFor: "Studio Lab / Growth primary ink-wash illustration", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
-  growth_mountain_001: suppliedPrototype({ id: "growth_mountain_001", path: "/assets/talisman/growth/illustrations/mountain_001.png", intendedFor: "Studio Lab / Growth mountain ink-wash illustration", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
-  growth_wash_001: suppliedPrototype({ id: "growth_wash_001", path: "/assets/talisman/growth/washes/wash_001.png", intendedFor: "Studio Lab / Growth translucent mineral wash", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
-  growth_paper_001: suppliedPrototype({ id: "growth_paper_001", path: "/assets/talisman/growth/textures/paper_001.png", intendedFor: "Studio Lab / Growth paper texture", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
+  growth_bamboo_001: suppliedPrototype({ id: "growth_bamboo_001", path: publicAssetPath("/assets/talisman/growth/illustrations/bamboo_001.png"), intendedFor: "Studio Lab / Growth primary ink-wash illustration", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
+  growth_mountain_001: suppliedPrototype({ id: "growth_mountain_001", path: publicAssetPath("/assets/talisman/growth/illustrations/mountain_001.png"), intendedFor: "Studio Lab / Growth mountain ink-wash illustration", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
+  growth_wash_001: suppliedPrototype({ id: "growth_wash_001", path: publicAssetPath("/assets/talisman/growth/washes/wash_001.png"), intendedFor: "Studio Lab / Growth translucent mineral wash", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
+  growth_paper_001: suppliedPrototype({ id: "growth_paper_001", path: publicAssetPath("/assets/talisman/growth/textures/paper_001.png"), intendedFor: "Studio Lab / Growth paper texture", tradition: "I Ching", card: "Growth (Sheng / Hexagram 46)", desktopFocalPoint: "center center", mobileFocalPoint: "center center" }),
 };
 
 const pendingStudioAssets: Array<[string, string]> = [
@@ -109,7 +111,7 @@ const batch2ArtworkFiles: Record<string, string> = {
 for (const [id, filename] of Object.entries(batch2ArtworkFiles)) {
   artworkManifest[id] = {
     ...(artworkManifest[id] ?? placeholder({ id, intendedFor: `Talisman Studio / ${id}`, tradition: null, card: null, desktopFocalPoint: "center center", mobileFocalPoint: "center center" })),
-    path: `/assets/talisman/batch2/${filename}`,
+    path: publicAssetPath(`/assets/talisman/batch2/${filename}`),
     status: "approved",
     source: "User-supplied AI-generated/procedurally prepared MVP asset package; see bundled manifest and README.txt",
     rights: "Prototype/unreviewed; no commercial or cultural approval asserted",
