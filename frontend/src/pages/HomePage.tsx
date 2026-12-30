@@ -13,7 +13,7 @@ export function HomePage() {
           <p className="eyebrow">THE TALISMAN STUDIO</p>
           <h1>Give your wish<br /><em>a form.</em></h1>
           <p className="lede">Begin with what is moving through you. The Oracle offers a culturally grounded starting point, then leaves the artistic decisions in your hands.</p>
-          <Link className="button button--primary studio-home__cta" to="/studio">Create Your Talisman <span aria-hidden="true">→</span></Link>
+          <Link className="button button--primary studio-home__cta" to="/studio/intention">Create Your Talisman <span aria-hidden="true">→</span></Link>
           <p className="studio-home__note">A reflective creative practice, not divination or prediction.</p>
         </div>
         <div className="studio-home__art" aria-label="Finished Talisman Studio artwork examples">

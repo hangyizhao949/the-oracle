@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter, useLocation } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "./App";
+import { MockIntentionProvider } from "./data/intentionProvider";
 
 function renderApp(initialEntries = ["/"]) {
   return render(
@@ -19,12 +20,35 @@ function LocationProbe() {
   return <output data-testid="location">{location.pathname}{location.search}</output>;
 }
 
+function renderPagesApp(path: string) {
+  window.history.replaceState({}, "", path);
+  return render(
+    <BrowserRouter basename="/the-oracle">
+      <App />
+    </BrowserRouter>,
+  );
+}
+
+function saveProtectionDraft() {
+  const accepted = new MockIntentionProvider().recommend("Synthetic protection prompt");
+  window.localStorage.setItem("oracle:talisman-studio:v2", JSON.stringify({
+    version: 2,
+    intention: "Synthetic protection prompt",
+    acceptedIntention: "Synthetic protection prompt",
+    recipeId: accepted.recipeId,
+    compositionRecipeId: accepted.compositionIds[0],
+    recommendationSource: accepted.source,
+    guidance: accepted,
+    acceptedRecommendation: accepted,
+  }));
+}
+
 describe("Phase 5A shell", () => {
   it("presents the Talisman Studio landing page with a direct creation action", () => {
     renderApp();
 
     expect(screen.getByRole("heading", { name: /give your wish a form/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /create your talisman/i })).toHaveAttribute("href", "/studio");
+    expect(screen.getByRole("link", { name: /create your talisman/i })).toHaveAttribute("href", "/studio/intention");
     expect(screen.getByText(/finished artwork examples/i)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^ask$/i })).not.toBeInTheDocument();
   });
@@ -111,5 +135,90 @@ describe("Phase 5A shell", () => {
     expect(screen.getByRole("heading", { name: /a little room to see clearly/i })).toBeInTheDocument();
     expect(screen.getByText(/original demo verse/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /the mountain/i })).toBeInTheDocument();
+  });
+});
+
+describe("GitHub Pages Studio navigation", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.stubEnv("BASE_URL", "/the-oracle/");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("renders the intention page from Create Your Talisman without a saved draft", async () => {
+    const user = userEvent.setup();
+    renderPagesApp("/the-oracle/");
+
+    await user.click(screen.getByRole("link", { name: /create your talisman/i }));
+
+    expect(await screen.findByRole("heading", { name: /give your wish a form/i })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /your intention/i })).toBeInTheDocument();
+  });
+
+  it("lets Create Your Talisman override an existing draft", async () => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/");
+
+    await user.click(screen.getByRole("link", { name: /create your talisman/i }));
+
+    expect(await screen.findByRole("heading", { name: /give your wish a form/i })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /your intention/i })).toHaveValue("Synthetic protection prompt");
+  });
+
+  it("lets Edit Intention reach the rendered intention page instead of restoring the editor", async () => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/studio");
+
+    expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /change intention|修改意图/i }));
+
+    expect(await screen.findByRole("heading", { name: /give your wish a form/i })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /your intention/i })).toHaveValue("Synthetic protection prompt");
+  });
+
+  it("renders persisted guidance when Back to Guidance is selected", async () => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/studio");
+
+    await user.click(screen.getByRole("button", { name: /back to guidance|返回引导/i }));
+
+    expect(await screen.findByRole("heading", { name: /starting point for your question/i })).toBeInTheDocument();
+    expect(screen.getByText("Synthetic protection prompt")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
+  });
+
+  it("preserves studio edits through Guidance and back into Studio", async () => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/studio");
+
+    await user.click(screen.getByRole("tab", { name: /inscription/i }));
+    await user.clear(screen.getByLabelText(/personal inscription/i));
+    await user.type(screen.getByLabelText(/personal inscription/i), "A steady mark");
+    await user.click(screen.getByRole("button", { name: /back to guidance|返回引导/i }));
+    await user.click(await screen.findByRole("link", { name: /enter the artwork editor/i }));
+    await user.click(screen.getByRole("tab", { name: /inscription/i }));
+
+    expect(await screen.findByLabelText(/personal inscription/i)).toHaveValue("A steady mark");
+    expect(screen.getByRole("heading", { name: /艮 \/ gen/i })).toBeInTheDocument();
+  });
+
+  it("uses the newly submitted intention instead of a stale draft recommendation", async () => {
+    const user = userEvent.setup();
+    saveProtectionDraft();
+    renderPagesApp("/the-oracle/studio/intention");
+
+    await user.clear(screen.getByRole("textbox", { name: /your intention/i }));
+    await user.type(screen.getByRole("textbox", { name: /your intention/i }), "Synthetic patience prompt");
+    await user.click(screen.getByRole("button", { name: /find a cultural starting point/i }));
+
+    expect(await screen.findByRole("heading", { name: /patience/i })).toHaveTextContent("漸");
+    expect(JSON.parse(window.localStorage.getItem("oracle:talisman-studio:v2") ?? "{}").recipeId).toBe("patience-jian-53");
   });
 });

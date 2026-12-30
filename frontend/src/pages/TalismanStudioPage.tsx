@@ -332,6 +332,10 @@ export function resolveAppPath(path: string, base = import.meta.env.BASE_URL || 
   return `${normalizedBase}${normalizedPath}` || "/";
 }
 
+function isStudioIntentionPath(pathname: string): boolean {
+  return pathname.replace(/\/+$/u, "").endsWith("/studio/intention");
+}
+
 export function TalismanStudioPage() {
   const navigate = (path: string) => {
     window.history.pushState({}, "", resolveAppPath(path));
@@ -343,7 +347,7 @@ export function TalismanStudioPage() {
   const [finished, setFinished] = useState(false);
   const [saved, setSaved] = useState(false);
   const [started, setStarted] = useState(() =>
-    window.location.pathname !== "/studio/intention" && Boolean(config.intention.trim()),
+    !isStudioIntentionPath(window.location.pathname) && Boolean(config.intention.trim()),
   );
   const [isRecommending, setIsRecommending] = useState(false);
   const [activeTab, setActiveTab] = useState<"composition" | "palette" | "inscription" | "seal">("composition");

@@ -36,8 +36,8 @@ export default function App() {
             <Route path="/archive" element={<ArchivePage />} />
             <Route path="/library" element={<LibraryPage />} />
             <Route path="/studio/lab" element={<TalismanLabPage />} />
-            <Route path="/studio/intention" element={<TalismanStudioPage />} />
-            <Route path="/studio" element={<TalismanStudioPage />} />
+            <Route path="/studio/intention" element={<TalismanStudioPage key="studio-intention" />} />
+            <Route path="/studio" element={<TalismanStudioPage key="studio-editor" />} />
             <Route path="/studio/guidance" element={<TalismanGuidancePage />} />
             <Route path="*" element={<PlaceholderPage eyebrow="A quiet wrong turn" title="This page has not been drawn yet" body="Return to the beginning and make room for a different question." />} />
           </Routes>
